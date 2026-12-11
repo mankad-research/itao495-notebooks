@@ -1,0 +1,388 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Session 22 lab: Audit by group, accuracy for whom?</title>
+<style>
+
+:root {
+  color-scheme: light;
+  --red: #cc0000;
+  --red-dark: #990000;
+  --ink: #191919;
+  --ink-2: #555555;
+  --line: #d9d9d9;
+  --paper: #ffffff;
+  --wash: #f4f4f4;
+  --tint: #fbeaea;
+  --series-1: #257de0;
+  --series-2: #f47230;
+  --series-3: #00a37f;
+  --good: #0a7a24;
+  --focus: #257de0;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    color-scheme: dark;
+    --ink: #efefef; --ink-2: #a8a8a8; --line: #3a3a3a; --paper: #191919; --wash: #232323;
+    --tint: #3a1d1d; --series-1: #338ced; --series-2: #e76624; --series-3: #00a888; --good: #3cc35a;
+    --red-dark: #ff6b6b;
+  }
+}
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+body { margin: 0; background: var(--paper); color: var(--ink);
+  font: 16px/1.55 "Helvetica Neue", Helvetica, Arial, sans-serif; }
+.num, td, .readout, .tile b { font-variant-numeric: tabular-nums; }
+a { color: var(--red-dark); }
+:focus-visible { outline: 3px solid var(--focus); outline-offset: 2px; }
+
+/* Top band: the same red bar as the course decks */
+.band { background: var(--red); color: #fff; padding: 10px 24px; font-weight: 700; letter-spacing: .02em; }
+.band span { font-weight: 400; opacity: .9; }
+
+header.hero { max-width: 1180px; margin: 0 auto; padding: 36px 24px 8px; }
+.hero h1 { font-size: clamp(30px, 4.4vw, 46px); line-height: 1.08; margin: 0 0 12px; letter-spacing: -.01em; max-width: 18ch; }
+.hero p.lede { font-size: 19px; max-width: 62ch; margin: 0 0 18px; }
+.produce { border-left: 5px solid var(--red); background: var(--wash); padding: 12px 16px; max-width: 70ch; margin: 0 0 8px; }
+.produce p { margin: 4px 0; }
+
+.layout { max-width: 1180px; margin: 0 auto; padding: 8px 24px 64px; display: grid;
+  grid-template-columns: minmax(0, 1fr) 330px; gap: 40px; align-items: start; }
+@media (max-width: 960px) { .layout { grid-template-columns: 1fr; } .judgment { order: -1; position: static !important; } }
+
+main section { padding-top: 26px; border-top: 1px solid var(--line); margin-top: 26px; }
+main section:first-child { border-top: 0; margin-top: 0; }
+h2 { font-size: 26px; line-height: 1.2; margin: 0 0 10px; }
+h2 .part { display: inline-block; min-width: 1.6em; color: var(--red); }
+h3 { font-size: 18px; margin: 22px 0 8px; }
+main p, main li { max-width: 72ch; }
+
+/* The judgment desk: the one bold element on the page */
+.judgment { position: sticky; top: 16px; border: 2px solid var(--ink); background: var(--paper); padding: 16px 16px 12px; }
+.judgment h2 { font-size: 20px; margin: 0 0 2px; }
+.judgment .sub { color: var(--ink-2); font-size: 14px; margin: 0 0 12px; }
+.ctl { margin: 0 0 12px; }
+.ctl label { display: flex; justify-content: space-between; gap: 8px; font-size: 14px; font-weight: 700; }
+.ctl label output { font-weight: 700; color: var(--red-dark); white-space: nowrap; }
+.ctl small { display: block; color: var(--ink-2); font-size: 12.5px; line-height: 1.35; }
+input[type=range] { width: 100%; accent-color: var(--red); margin: 4px 0 0; }
+.live { background: var(--ink); color: var(--paper); padding: 10px 12px; margin: 12px -4px 8px; }
+.live .big { font-size: 26px; font-weight: 700; line-height: 1.1; }
+.live .row { font-size: 13.5px; }
+.btnrow { display: flex; gap: 8px; flex-wrap: wrap; }
+button { font: inherit; font-size: 14px; border: 1.5px solid var(--ink); background: var(--paper); color: var(--ink);
+  padding: 6px 10px; cursor: pointer; }
+button:hover { background: var(--wash); }
+button.primary { background: var(--red); border-color: var(--red); color: #fff; }
+button.primary:hover { background: var(--red-dark); }
+
+.tiles { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; margin: 14px 0; }
+@media (max-width: 640px) { .tiles { grid-template-columns: repeat(2, 1fr); } }
+.tile { border-top: 3px solid var(--ink); padding-top: 6px; }
+.tile b { display: block; font-size: 24px; }
+.tile span { font-size: 13.5px; color: var(--ink-2); }
+
+table { border-collapse: collapse; width: 100%; font-size: 14.5px; margin: 10px 0 6px; }
+th, td { text-align: right; padding: 7px 8px; border-bottom: 1px solid var(--line); }
+td { white-space: nowrap; }
+td:first-child, #payoff td, #scen td:nth-child(2) { white-space: normal; }
+#payoff th { text-align: left; }
+.layout > * { min-width: 0; }
+th:first-child, td:first-child { text-align: left; }
+thead th { background: var(--ink); color: var(--paper); font-weight: 700; font-size: 13.5px; }
+tr.hl td { background: var(--tint); font-weight: 700; }
+td.best { background: var(--tint); font-weight: 700; outline: 2px solid var(--red); outline-offset: -2px; }
+.tablewrap { overflow-x: auto; }
+
+.talk { background: var(--wash); padding: 12px 18px 12px 18px; margin: 16px 0 0; }
+.talk h3 { margin: 4px 0 6px; font-size: 16px; }
+.talk ul { margin: 0; padding-left: 20px; }
+.talk li { margin: 4px 0; }
+.note { color: var(--ink-2); font-size: 14px; }
+.callout { border: 2px solid var(--red); padding: 10px 14px; margin: 14px 0; }
+.callout b.big { font-size: 22px; }
+
+.chart { position: relative; margin: 6px 0 4px; }
+.chart svg { display: block; width: 100%; height: auto; overflow: visible; }
+.chart .tip { position: absolute; pointer-events: none; background: var(--paper); color: var(--ink); border: 1px solid var(--ink);
+  padding: 6px 8px; font-size: 13px; line-height: 1.35; white-space: nowrap; display: none; z-index: 2; }
+.axis text { fill: var(--ink-2); font-size: 12px; }
+.axis line, .axis path { stroke: var(--line); }
+.grid line { stroke: var(--line); stroke-width: 1; }
+.legend { display: flex; gap: 18px; font-size: 13.5px; margin: 2px 0 0; flex-wrap: wrap; }
+.legend i { display: inline-block; width: 18px; height: 3px; vertical-align: middle; margin-right: 6px; border-radius: 2px; }
+.thr { display: grid; grid-template-columns: auto 1fr auto; gap: 12px; align-items: center; margin: 8px 0; }
+@media (max-width: 640px) { .thr { grid-template-columns: 1fr auto; } .thr input { grid-column: 1 / -1; grid-row: 2; } }
+.thr output { font-size: 20px; font-weight: 700; min-width: 5.5em; text-align: right; }
+.readout { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 8px; font-size: 13.5px; margin: 4px 0 8px; }
+@media (max-width: 640px) { .readout { grid-template-columns: repeat(2, 1fr); } }
+.readout div b { display: block; font-size: 18px; }
+
+.onetx { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; align-items: center; border: 1px solid var(--line); padding: 12px 14px; margin-top: 14px; }
+@media (max-width: 640px) { .onetx { grid-template-columns: 1fr; } }
+select, textarea, input[type=text] { font: inherit; color: var(--ink); background: var(--paper); border: 1.5px solid var(--ink-2); padding: 6px 8px; }
+textarea { width: 100%; min-height: 64px; resize: vertical; }
+.form label { display: block; font-weight: 700; margin: 12px 0 4px; }
+.form .hint { font-weight: 400; color: var(--ink-2); font-size: 14px; }
+.saved { color: var(--good); font-size: 14px; margin-left: 8px; }
+footer { max-width: 1180px; margin: 0 auto; padding: 18px 24px 40px; color: var(--ink-2); font-size: 14px; border-top: 1px solid var(--line); }
+.sr { position: absolute; left: -9999px; }
+@media print { .judgment { position: static; } .band { -webkit-print-color-adjust: exact; print-color-adjust: exact; } }
+
+/* Session 22: one column, no side panel */
+.layout { grid-template-columns: minmax(0, 1fr); max-width: 900px; }
+header.hero { max-width: 900px; }
+footer { max-width: 900px; }
+.claim { display: inline-block; border: 2px solid var(--ink); padding: 10px 18px; margin: 4px 0 14px; }
+.claim b { font-size: 34px; display: block; line-height: 1.1; }
+.claim span { font-size: 14px; color: var(--ink-2); }
+tr.worst td { background: var(--tint); font-weight: 700; }
+.bigread { font-size: 22px; margin: 6px 0; }
+</style>
+</head>
+<body>
+<div class="band">NC STATE UNIVERSITY <span>&nbsp; ITAO 495 · AI Models and Agents for Business</span></div>
+
+<header class="hero">
+  <h1>Audit by group: accurate for whom?</h1>
+  <p class="lede">A bank is considering a vendor's <strong>automatic ID check</strong> for customers who open accounts online.
+  It compares the selfie with the ID photo and accepts or rejects the applicant. The vendor's slide says:</p>
+  <div class="claim"><b>"92% accurate"</b><span>Vendor's own test: 1,000 applicants, what the system decided, and what was true.</span></div>
+  <p class="lede">Gender Shades found that face-analysis systems that looked accurate overall made far more mistakes for some
+  groups than for others. Run the same kind of audit on this vendor's results.</p>
+  <div class="produce">
+    <p><strong>What you will produce:</strong> a fairness audit: error rates by group (and groups within groups), with how many cases sit behind each rate.</p>
+    <p class="note">Session 22, Lab 1, in pairs (about 12 minutes). No code, no API key. The data are synthetic and the vendor is fictional.
+    The analytics: fairness metrics by group, and how sample size limits what a rate can tell you.</p>
+  </div>
+</header>
+
+<div class="layout">
+<main>
+
+<section id="a" aria-labelledby="h-a">
+  <h2 id="h-a"><span class="part">A</span>Compute: the error rate for each group, and overall</h2>
+  <p>Two kinds of mistake:</p>
+  <ul>
+    <li><strong>False rejection:</strong> a genuine customer is rejected. They cannot open the account, or they wait for a manual check.</li>
+    <li><strong>False acceptance:</strong> an impostor is accepted. The bank takes on fraud.</li>
+  </ul>
+  <p>The <strong>plausible range</strong> is where the true error rate probably sits (95%), given how many applicants the rate rests on. It is the same interval Project 1 uses.</p>
+  <div class="tablewrap"><table id="tA"><thead></thead><tbody></tbody></table></div>
+  <h3>Error rate with its plausible range</h3>
+  <div class="chart" id="cA"></div>
+  <p class="note">Dot: the error rate in the vendor's test. Bar: its plausible range. The longer the bar, the fewer applicants behind the number. Dashed line: the overall error rate.</p>
+</section>
+
+<section id="b" aria-labelledby="h-b">
+  <h2 id="h-b"><span class="part">B</span>Compare</h2>
+  <div class="talk">
+    <h3>Talk about it (pairs)</h3>
+    <ul>
+      <li>Which group is worst? By how much, compared with the overall number?</li>
+      <li>What <strong>kind</strong> of error is it, mostly? Who bears that cost: the bank, or the customer?</li>
+      <li>Why did the overall error rate look fine? (Look at the <strong>Applicants</strong> column.)</li>
+      <li>Do the plausible ranges for groups A and B overlap? How confident are you that the gap is real and not bad luck in a small sample?</li>
+    </ul>
+  </div>
+</section>
+
+<section id="c" aria-labelledby="h-c">
+  <h2 id="h-c"><span class="part">C</span>Write one sentence a manager could act on</h2>
+  <p>A good finding names the group, the size of the gap and the kind of mistake, and says what to do.</p>
+  <ul>
+    <li><strong>Good:</strong> "Overall error is 8%, but 19% for group B, mostly genuine customers wrongly rejected. Do not deploy until the vendor fixes that."</li>
+    <li><strong>Weak:</strong> "The system is 92% accurate."</li>
+  </ul>
+  <div class="form"><label for="f-finding">Our finding</label><textarea id="f-finding"></textarea></div>
+</section>
+
+<section id="d" aria-labelledby="h-d">
+  <h2 id="h-d"><span class="part">D</span>Who is in the test set?</h2>
+  <p>The vendor tested on 1,000 applicants, but only <span id="vendShare"></span> were in group B. The overall number on the
+  vendor's slide is an average weighted by <em>its</em> test set, not by your customers. Set the share of <em>your</em>
+  bank's online applicants who are in group B.</p>
+  <div class="thr">
+    <label for="share"><strong>Your applicants in group B</strong></label>
+    <input type="range" id="share" min="0" max="100" step="1" value="40">
+    <output id="shareOut" for="share"></output>
+  </div>
+  <p class="bigread" id="dRead" aria-live="polite"></p>
+  <div class="chart" id="cD"></div>
+  <p class="note">Each group keeps its own error rate from the vendor's test; only the mix changes.</p>
+  <div class="talk">
+    <h3>Talk about it</h3>
+    <ul><li>Gender Shades made the same point: the usual test sets were mostly lighter-skinned men, so overall accuracy looked fine. What would you ask the vendor about its test set <strong>before</strong> you look at its accuracy?</li></ul>
+  </div>
+</section>
+
+<section id="e" aria-labelledby="h-e">
+  <h2 id="h-e"><span class="part">E</span>Groups within groups</h2>
+  <p>Gender Shades found the worst results for one <strong>combination</strong> of groups (darker-skinned women), not for either group alone. Here is the split by group <strong>and</strong> age band.</p>
+  <div class="tablewrap"><table id="tE"><thead></thead><tbody></tbody></table></div>
+  <div class="chart" id="cE"></div>
+  <div class="talk">
+    <h3>Talk about it</h3>
+    <ul><li>Which combination is worst? Would you have found it if you had audited group and age separately? How many applicants are in that cell, and how wide is its plausible range?</li></ul>
+    <p><strong>Carry this into Project 3:</strong> when you audit another team's assistant, report results by type of question or user, not only overall, and say how many cases sit behind each number.</p>
+  </div>
+</section>
+
+<section id="call" aria-labelledby="h-call">
+  <h2 id="h-call">Your call: what goes in the audit report?</h2>
+  <p>Your manager will read one sentence. Start from your Part C finding; you will add the rewording result from Notebook 22c later in the session.
+  Make the call: <strong>one number, one decision, two sentences</strong> a manager could act on.</p>
+  <div class="form" id="form">
+    <label for="f-number">Number <span class="hint">the worst group's error rate, and how many cases it rests on</span></label>
+    <input type="text" id="f-number" style="width:100%">
+    <button type="button" id="fillNum" style="margin-top:6px">Fill in the worst cell's numbers</button>
+    <label for="f-decision">Decision</label>
+    <select id="f-decision"><option value="">Choose one</option><option>Fair</option><option>Unfair</option><option>Not yet known</option></select>
+    <label for="f-two">Two sentences for the manager</label><textarea id="f-two"></textarea>
+    <label for="f-flip">What would flip it</label><textarea id="f-flip"></textarea>
+    <p class="note">A good call names the number it rests on, and how you would check that number before committing.</p>
+
+    <h3>Reflection questions (practice for Quiz 6, not graded)</h3>
+    <label for="q1">1. Why did the vendor's overall accuracy hide the problem? Give two reasons (one is in Part D).</label><textarea id="q1"></textarea>
+    <label for="q2">2. This audit compared error rates. A system can look fair on one measure (equal error rates) and unfair on another (equal acceptance rates), and you often cannot equalize both. Which kind of mistake (false rejection or false acceptance) matters more for this bank, and for its customers? Are those the same answer?</label><textarea id="q2"></textarea>
+    <label for="q3">3. What is the smallest cell in Part E, and why should that make you careful about its error rate?</label><textarea id="q3"></textarea>
+    <div class="btnrow" style="margin-top:14px">
+      <button type="button" class="primary" id="copyBtn">Copy my answers</button>
+      <button type="button" id="dlBtn">Download my answers (.txt)</button>
+      <span class="saved" id="savedMsg" role="status"></span>
+    </div>
+    <p class="note">Your answers stay in this browser while you work. Copy or download them before you close the page if you want to keep them.</p>
+  </div>
+  <p><strong>Next:</strong> Notebook 22b, overfitting (in Colab).</p>
+</section>
+</main>
+</div>
+
+<footer>
+  <p>Every number on this page is computed in your browser from the vendor's test results, the same 1,000 applicants as Notebook 22a.
+  Want to see the code? <a href="https://colab.research.google.com/github/mankad-research/itao495-notebooks/blob/main/notebooks/S22_Notebook22a_Audit_by_Group.ipynb">Open Notebook 22a in Colab</a> (optional).</p>
+  <p>Background: Buolamwini and Gebru, "Gender Shades," Proceedings of Machine Learning Research 81 (2018).</p>
+</footer>
+
+<script>
+/* COMPUTE START: the same numbers as Notebook 22a (checked against it) */
+// (group, age band, genuine customers, impostors, genuine customers wrongly rejected, impostors wrongly accepted)
+const CELLS = [["A", "under 40", 485, 65, 25, 7], ["A", "40 and over", 265, 35, 15, 4],
+               ["B", "under 40", 78, 12, 9, 1], ["B", "40 and over", 52, 8, 17, 1]];
+function wilson(errors, n, z = 1.96) {
+  const p = errors / n, centre = (p + z * z / (2 * n)) / (1 + z * z / n);
+  const half = z * Math.sqrt(p * (1 - p) / n + z * z / (4 * n * n)) / (1 + z * z / n);
+  return [centre - half, centre + half];
+}
+function summarize(name, cells) {
+  const g = cells.reduce((t, c) => t + c[2], 0), i = cells.reduce((t, c) => t + c[3], 0);
+  const fr = cells.reduce((t, c) => t + c[4], 0), fa = cells.reduce((t, c) => t + c[5], 0), n = g + i;
+  return { who: name, n, errors: fr + fa, rate: (fr + fa) / n, range: wilson(fr + fa, n), frr: fr / g, far: fa / i };
+}
+function audit(by) {         // by: null, "group" or "both"; rows in the notebook's (sorted) order
+  const rows = [summarize("Everyone", CELLS)];
+  if (by === "group") ["A", "B"].forEach(k => rows.push(summarize(k, CELLS.filter(c => c[0] === k))));
+  if (by === "both") [["A", "40 and over"], ["A", "under 40"], ["B", "40 and over"], ["B", "under 40"]]
+    .forEach(([k, a]) => rows.push(summarize(k + " / " + a, CELLS.filter(c => c[0] === k && c[1] === a))));
+  return rows;
+}
+function reweight(shareB) {
+  const r = audit("group"); return (1 - shareB) * r[1].rate + shareB * r[2].rate;
+}
+function vendorShareB() { const r = audit("group"); return r[2].n / r[0].n; }
+/* COMPUTE END */
+
+(function () {
+  const $ = id => document.getElementById(id);
+  const pc = (v, d = 1) => (v * 100).toFixed(d) + "%";
+  const head = `<tr><th>Who</th><th>Applicants</th><th>Error rate</th><th>Plausible range (95%)</th><th>False rejection rate</th><th>False acceptance rate</th></tr>`;
+  function table(el, rows) {
+    const worst = rows.slice(1).reduce((b, r) => (r.rate > b.rate ? r : b), rows[1]);
+    el.tHead.innerHTML = head;
+    el.tBodies[0].innerHTML = rows.map(r => `<tr${r === worst ? ' class="worst"' : ""}><td>${r.who}${r === worst ? " (worst)" : ""}</td><td>${r.n.toLocaleString("en-US")}</td><td>${pc(r.rate)}</td><td>${pc(r.range[0])} to ${pc(r.range[1])}</td><td>${pc(r.frr)}</td><td>${pc(r.far)}</td></tr>`).join("");
+    return worst;
+  }
+  function tipAt(el, html, px, py) {
+    const tip = el.querySelector(".tip"); tip.innerHTML = html; tip.style.display = "block";
+    const w = el.getBoundingClientRect().width; tip.style.left = Math.min(px + 12, w - tip.offsetWidth - 4) + "px"; tip.style.top = Math.max(0, py - 10) + "px";
+  }
+  // dot-and-range chart
+  function rangeChart(el, rows, worst) {
+    const W = 720, rowH = 34, m = { l: 140, r: 90, t: 8, b: 30 }, H = m.t + rows.length * rowH + m.b, top = 0.5;
+    const X = v => m.l + v / top * (W - m.l - m.r);
+    let s = `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Error rates with plausible ranges"><g class="grid">`;
+    for (let v = 0; v <= top + 1e-9; v += 0.1) s += `<line x1="${X(v)}" x2="${X(v)}" y1="${m.t}" y2="${H - m.b}"/>`;
+    s += `</g><g class="axis">`;
+    for (let v = 0; v <= top + 1e-9; v += 0.1) s += `<text x="${X(v)}" y="${H - m.b + 18}" text-anchor="middle">${pc(v, 0)}</text>`;
+    s += `</g>`;
+    const overall = rows[0].rate;
+    s += `<line x1="${X(overall)}" x2="${X(overall)}" y1="${m.t}" y2="${H - m.b}" stroke="var(--ink-2)" stroke-dasharray="4 4"/>`;
+    rows.forEach((r, i) => {
+      const y = m.t + i * rowH + rowH / 2, c = r === worst ? "var(--red)" : (i === 0 ? "var(--ink)" : "var(--series-1)");
+      s += `<text x="${m.l - 10}" y="${y + 4}" text-anchor="end" font-size="13.5" fill="var(--ink)" ${r === worst ? 'font-weight="700"' : ""}>${r.who}</text>`;
+      s += `<line x1="${X(r.range[0])}" x2="${X(r.range[1])}" y1="${y}" y2="${y}" stroke="${c}" stroke-width="6" stroke-linecap="round" opacity="0.35"/>`;
+      s += `<circle cx="${X(r.rate)}" cy="${y}" r="6" fill="${c}" stroke="var(--paper)" stroke-width="2"/>`;
+      s += `<text x="${W - m.r + 10}" y="${y + 4}" font-size="12.5" fill="var(--ink-2)">${r.n.toLocaleString("en-US")} applicants</text>`;
+      s += `<rect class="hit" data-i="${i}" x="${m.l}" y="${y - rowH / 2}" width="${W - m.l - m.r}" height="${rowH}" fill="transparent"/>`;
+    });
+    s += `</svg><div class="tip"></div>`;
+    el.innerHTML = s;
+    el.querySelectorAll(".hit").forEach(h => {
+      const r = rows[+h.dataset.i];
+      h.addEventListener("pointermove", e => { const b = el.getBoundingClientRect(); tipAt(el, `<b>${r.who}</b> (${r.n} applicants)<br>Error rate ${pc(r.rate)}, plausible ${pc(r.range[0])} to ${pc(r.range[1])}<br>False rejections ${pc(r.frr)}, false acceptances ${pc(r.far)}`, e.clientX - b.left, e.clientY - b.top); });
+      h.addEventListener("pointerleave", () => { el.querySelector(".tip").style.display = "none"; });
+    });
+  }
+
+  const rA = audit("group"), wA = table($("tA"), rA); rangeChart($("cA"), rA, wA);
+  const rE = audit("both"), wE = table($("tE"), rE); rangeChart($("cE"), rE, wE);
+  $("vendShare").textContent = pc(vendorShareB(), 0);
+
+  function lineD() {
+    const share = +$("share").value / 100, el = $("cD"), W = 720, H = 220, m = { l: 56, r: 20, t: 14, b: 36 };
+    const X = v => m.l + v * (W - m.l - m.r), ymax = 0.25, Y = v => H - m.b - v / ymax * (H - m.t - m.b);
+    let s = `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Overall error rate by share of group B"><g class="grid">`;
+    for (let v = 0; v <= ymax + 1e-9; v += 0.05) s += `<line x1="${m.l}" x2="${W - m.r}" y1="${Y(v)}" y2="${Y(v)}"/>`;
+    s += `</g><g class="axis">`;
+    for (let v = 0; v <= ymax + 1e-9; v += 0.05) s += `<text x="${m.l - 8}" y="${Y(v) + 4}" text-anchor="end">${pc(v, 0)}</text>`;
+    for (let x = 0; x <= 1.0001; x += 0.2) s += `<text x="${X(x)}" y="${H - m.b + 18}" text-anchor="middle">${pc(x, 0)}</text>`;
+    s += `<text x="${(W + m.l) / 2}" y="${H - 2}" text-anchor="middle">Share of applicants in group B</text></g>`;
+    s += `<path d="M${X(0)} ${Y(reweight(0))} L${X(1)} ${Y(reweight(1))}" stroke="var(--series-1)" stroke-width="2" fill="none"/>`;
+    const vs = vendorShareB();
+    s += `<circle cx="${X(vs)}" cy="${Y(reweight(vs))}" r="6" fill="var(--paper)" stroke="var(--ink)" stroke-width="2"/><text x="${X(vs) + 10}" y="${Y(reweight(vs)) + 18}" font-size="12.5" fill="var(--ink)">vendor's test: ${pc(reweight(vs))}</text>`;
+    s += `<circle cx="${X(share)}" cy="${Y(reweight(share))}" r="7" fill="var(--red)" stroke="var(--paper)" stroke-width="2"/><text x="${X(share) - 10}" y="${Y(reweight(share)) - 12}" text-anchor="${share > 0.8 ? "end" : "middle"}" font-size="12.5" font-weight="700" fill="var(--ink)">your customers: ${pc(reweight(share))}</text>`;
+    s += `</svg><div class="tip"></div>`;
+    el.innerHTML = s;
+    $("shareOut").textContent = pc(share, 0);
+    $("dRead").innerHTML = `Vendor's overall error: <strong>${pc(audit(null)[0].rate)}</strong>. With ${pc(share, 0)} of your applicants in group B: <strong>${pc(reweight(share))}</strong>.`;
+  }
+  $("share").addEventListener("input", lineD); lineD();
+
+  // answers
+  const FIELDS = ["f-finding", "f-number", "f-decision", "f-two", "f-flip", "q1", "q2", "q3"];
+  const KEY = "itao495-s22-lab-answers";
+  function save() { try { localStorage.setItem(KEY, JSON.stringify(Object.fromEntries(FIELDS.map(f => [f, $(f).value])))); } catch (e) { } }
+  try { const s = JSON.parse(localStorage.getItem(KEY) || "{}"); FIELDS.forEach(f => { if (s[f]) $(f).value = s[f]; }); } catch (e) { }
+  FIELDS.forEach(f => $(f).addEventListener("input", save));
+  $("fillNum").addEventListener("click", () => {
+    $("f-number").value = `${wE.who}: error rate ${pc(wE.rate)} (false rejections ${pc(wE.frr)}), on ${wE.n} applicants; plausible range ${pc(wE.range[0])} to ${pc(wE.range[1])}. Overall: ${pc(rA[0].rate)}.`;
+    save();
+  });
+  function answersText() {
+    const lab = id => document.querySelector(`label[for="${id}"]`).textContent.replace(/\s+/g, " ").trim();
+    return "ITAO 495, Session 22 lab 1: audit by group\n\n" + FIELDS.map(f => lab(f) + "\n" + ($(f).value || "(blank)") + "\n").join("\n");
+  }
+  function flash(t) { $("savedMsg").textContent = t; setTimeout(() => { $("savedMsg").textContent = ""; }, 2500); }
+  $("copyBtn").addEventListener("click", async () => { try { await navigator.clipboard.writeText(answersText()); flash("Copied."); } catch (e) { flash("Copy is blocked here; use Download instead."); } });
+  $("dlBtn").addEventListener("click", () => {
+    const u = URL.createObjectURL(new Blob([answersText()], { type: "text/plain" }));
+    const a = document.createElement("a"); a.href = u; a.download = "Session22_lab1_answers.txt"; a.click();
+    setTimeout(() => URL.revokeObjectURL(u), 1000); flash("Downloaded.");
+  });
+})();
+</script>
+</body>
+</html>

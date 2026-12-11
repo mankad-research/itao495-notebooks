@@ -4,7 +4,7 @@ Colab notebooks, project templates and practice data for **ITAO 495, AI Models a
 
 **Faculty:** Shawn Mankad
 
-The notebooks are hands-on labs. You call real language models from code, build small tools and agents, and then test how well they hold up. No coding background is assumed. Notebook 1 sets you up, and Notebook 2 teaches the Python you need. Notebook 2 also has a translation sheet for students who already know R, and a 15-problem practice set that checks your answers.
+The notebooks are hands-on labs. You call real language models from code, build small tools and agents, and then test how well they hold up. Three labs (Sessions 4, 6 and 22, Lab 1) are interactive web pages instead: they open in your browser, with no Colab and no key. No coding background is assumed. Notebook 1 sets you up, and Notebook 2 teaches the Python you need. Notebook 2 also has a translation sheet for students who already know R, and a 15-problem practice set that checks your answers.
 
 ## Quick start
 
@@ -15,6 +15,16 @@ The notebooks are hands-on labs. You call real language models from code, build 
 
 The notebooks are written for Colab's standard free runtime. No GPU is needed.
 
+## Lab pages (open in your browser)
+
+These labs are business arithmetic, not model calls, so they run as web pages: move the sliders and watch the decision change. Your answers stay in your browser; use the Copy or Download button at the end to keep them.
+
+| Session | Lab | Open |
+|---|---|---|
+| 4 | The Economics of Cheap Prediction (fraud thresholds) | [Open the lab](https://mankad-research.github.io/itao495-notebooks/labs/S04_Lab_Economics_of_Prediction.html) |
+| 6 | Klarna: When Does the AI Actually Save Money? | [Open the lab](https://mankad-research.github.io/itao495-notebooks/labs/S06_Lab_Klarna_Escalation_Economics.html) |
+| 22 | Lab 1: Audit by Group, Accuracy for Whom? | [Open the lab](https://mankad-research.github.io/itao495-notebooks/labs/S22_Lab_Audit_by_Group.html) |
+
 ## Notebooks by session
 
 Sessions that are not listed do not have a notebook in this repository.
@@ -24,7 +34,7 @@ Sessions that are not listed do not have a notebook in this repository.
 | 1 | Setup and First Contact | [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/mankad-research/itao495-notebooks/blob/main/notebooks/S01_Notebook1_Setup_Diagnostics.ipynb) |
 | 2 | Python for Business Readers (with an R bridge and a practice set) | [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/mankad-research/itao495-notebooks/blob/main/notebooks/S02_Notebook2_Python_for_Business.ipynb) |
 | 5 | Build It, Break It, Audit It | [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/mankad-research/itao495-notebooks/blob/main/notebooks/S05_Notebook5_Build_Break_Audit.ipynb) |
-| 6 | Klarna: When Does the AI Actually Save Money? | [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/mankad-research/itao495-notebooks/blob/main/notebooks/S06_Notebook6_Klarna_Escalation_Economics.ipynb) |
+| 6 | Klarna: When Does the AI Actually Save Money? (optional: the code behind the Session 6 lab page) | [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/mankad-research/itao495-notebooks/blob/main/notebooks/S06_Notebook6_Klarna_Escalation_Economics.ipynb) |
 | 9 | Colab Is a Rented Computer | [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/mankad-research/itao495-notebooks/blob/main/notebooks/S09_Notebook9_Colab_Rented_Computer.ipynb) |
 | 10 | Anatomy of an API Call | [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/mankad-research/itao495-notebooks/blob/main/notebooks/S10_Notebook10_API_Anatomy.ipynb) |
 | 11 | 11a: Giving AI "Hands": Tool Calling | [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/mankad-research/itao495-notebooks/blob/main/notebooks/S11_Notebook11a_Tool_Calling.ipynb) |
@@ -37,7 +47,7 @@ Sessions that are not listed do not have a notebook in this repository.
 | 18 | Build a RAG System on a Real Filing | [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/mankad-research/itao495-notebooks/blob/main/notebooks/S18_Notebook18_RAG_System.ipynb) |
 | 19 | Skills Files and AGENTS.md: A Working Harness | [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/mankad-research/itao495-notebooks/blob/main/notebooks/S19_Notebook19_Skills_AGENTS_md.ipynb) |
 | 21 | Hallucination Probe | [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/mankad-research/itao495-notebooks/blob/main/notebooks/S21_Notebook21_Hallucination_Probe.ipynb) |
-| 22 | 22a: Audit by Group: Accuracy for Whom? | [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/mankad-research/itao495-notebooks/blob/main/notebooks/S22_Notebook22a_Audit_by_Group.ipynb) |
+| 22 | 22a: Audit by Group: Accuracy for Whom? (optional: the code behind the Session 22 lab page) | [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/mankad-research/itao495-notebooks/blob/main/notebooks/S22_Notebook22a_Audit_by_Group.ipynb) |
 | 22 | 22b: What "Learning From Data" Actually Means (Overfitting) | [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/mankad-research/itao495-notebooks/blob/main/notebooks/S22_Notebook22b_Overfitting.ipynb) |
 | 22 | 22c: Prompt Sensitivity | [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/mankad-research/itao495-notebooks/blob/main/notebooks/S22_Notebook22c_Prompt_Sensitivity.ipynb) |
 | 22 | 22d: Explainability: Can You Tell the Customer Why? | [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/mankad-research/itao495-notebooks/blob/main/notebooks/S22_Notebook22d_Explainability.ipynb) |
@@ -84,6 +94,7 @@ To use a file in Colab, open it on GitHub, click the **Download raw file** butto
 
 ```
 notebooks/   one notebook per lab, named S<session>_Notebook<number>_<topic>.ipynb
+labs/        the three lab pages, named S<session>_Lab_<topic>.html
 projects/    the three project templates
 data/        practice data for the projects
 ```
