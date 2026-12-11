@@ -4,7 +4,7 @@ Colab notebooks, project templates and practice data for **ITAO 495, AI Models a
 
 **Faculty:** Shawn Mankad
 
-The notebooks are hands-on labs. You call real language models from code, build small tools and agents, and then test how well they hold up. No coding background is assumed. Notebook 1 sets you up, and Notebook 2 teaches the Python you need.
+The notebooks are hands-on labs. You call real language models from code, build small tools and agents, and then test how well they hold up. No coding background is assumed. Notebook 1 sets you up, and Notebook 2 teaches the Python you need. Notebook 2 also has a translation sheet for students who already know R, and a 15-problem practice set that checks your answers.
 
 ## Quick start
 
@@ -22,7 +22,7 @@ Sessions that are not listed do not have a notebook in this repository.
 | Session | Notebook | Open |
 |---|---|---|
 | 1 | Setup and First Contact | [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/mankad-research/itao495-notebooks/blob/main/notebooks/S01_Notebook1_Setup_Diagnostics.ipynb) |
-| 2 | Python for Business Readers | [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/mankad-research/itao495-notebooks/blob/main/notebooks/S02_Notebook2_Python_for_Business.ipynb) |
+| 2 | Python for Business Readers (with an R bridge and a practice set) | [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/mankad-research/itao495-notebooks/blob/main/notebooks/S02_Notebook2_Python_for_Business.ipynb) |
 | 4 | The Economics of Cheap Prediction | [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/mankad-research/itao495-notebooks/blob/main/notebooks/S04_Notebook4_Economics_of_Prediction.ipynb) |
 | 5 | Build It, Break It, Audit It | [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/mankad-research/itao495-notebooks/blob/main/notebooks/S05_Notebook5_Build_Break_Audit.ipynb) |
 | 6 | Klarna: When Does the AI Actually Save Money? | [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/mankad-research/itao495-notebooks/blob/main/notebooks/S06_Notebook6_Klarna_Escalation_Economics.ipynb) |
