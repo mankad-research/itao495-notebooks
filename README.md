@@ -62,7 +62,7 @@ Sessions that are not listed do not have a notebook in this repository.
 |---|---|---|
 | Project 1 | Run One Task on 40 Items | [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/mankad-research/itao495-notebooks/blob/main/projects/P1_Template.ipynb) |
 | Project 2 | Build and Test a Grounded Assistant (RAG) | [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/mankad-research/itao495-notebooks/blob/main/projects/P2_Template.ipynb) |
-| Project 3 | Probe Runner and Results Summary | [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/mankad-research/itao495-notebooks/blob/main/projects/P3_Template.ipynb) |
+| Project 3 | Probe Runner and Results Summary | Posted when Project 3 opens |
 
 Each template runs as is on a small built-in sample, so you can see the whole pipeline work before you use your own data.
 
@@ -74,7 +74,7 @@ All project data is synthetic. Companies, people, products and messages are inve
 |---|---|---|
 | `data/p1_workflow_library/` | Six datasets of 40 items each (support emails, product reviews, expenses, meeting notes, sales leads, job postings), plus a README that explains each one | Project 1 |
 | `data/p2_corpora/` | Three fictional document sets (an HR policy handbook, a university department handbook and a product manual), an example test set, and a README | Project 2 |
-| `data/p3/` | `Probe_Bank.csv`, 40 probes in four risk areas, and `Probe_Bank_README.md`, which explains how to use it | Project 3 |
+| `data/p3/` | The Probe Bank for the trust audit. Posted when Project 3 opens | Project 3 |
 | `data/s02/` | `sales_orders.csv`, 240 invented orders. Notebook 2 reads it straight from GitHub, so there is nothing to download | Notebook 2, Exercise 4b |
 
 To use a file in Colab, open it on GitHub, click the **Download raw file** button, and then upload it when the notebook asks (or drag it into the Files panel on the left side of Colab). To get everything at once, use **Code, then Download ZIP** at the top of this page.
@@ -97,7 +97,7 @@ To use a file in Colab, open it on GitHub, click the **Download raw file** butto
 ```
 notebooks/   one notebook per lab, named S<session>_Notebook<number>_<topic>.ipynb
 labs/        the three lab pages, named S<session>_Lab_<topic>.html
-projects/    the three project templates
+projects/    the project templates (Project 3 is posted when it opens)
 data/        practice data for the projects
 ```
 
