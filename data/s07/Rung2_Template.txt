@@ -1,0 +1,8 @@
+Classify this customer email.
+
+Category: Billing, Shipping, Technical, Returns, Account or Other
+Urgency: low, medium or high
+
+Answer only in JSON: {"category": "...", "urgency": "..."}
+
+Email: [paste the email subject and body here]

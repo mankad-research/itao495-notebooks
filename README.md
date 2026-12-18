@@ -34,7 +34,8 @@ Sessions that are not listed do not have a notebook in this repository.
 | 1 | Setup and First Contact | [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/mankad-research/itao495-notebooks/blob/main/notebooks/S01_Notebook1_Setup_Diagnostics.ipynb) |
 | 2 | Python for Business Readers (with an R bridge and a practice set) | [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/mankad-research/itao495-notebooks/blob/main/notebooks/S02_Notebook2_Python_for_Business.ipynb) |
 | 5 | Build It, Break It, Audit It | [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/mankad-research/itao495-notebooks/blob/main/notebooks/S05_Notebook5_Build_Break_Audit.ipynb) |
-| 9 | Colab Is a Rented Computer | [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/mankad-research/itao495-notebooks/blob/main/notebooks/S09_Notebook9_Colab_Rented_Computer.ipynb) |
+| 7 | The class demo: One Task, Four Rungs (rerun it after class) | [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/mankad-research/itao495-notebooks/blob/main/notebooks/S07_Notebook7_Four_Rung_Demo.ipynb) |
+| 9 | The Cloud, Hands On: Colab and AI Services on Azure | [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/mankad-research/itao495-notebooks/blob/main/notebooks/S09_Notebook9_Colab_Rented_Computer.ipynb) |
 | 10 | Anatomy of an API Call | [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/mankad-research/itao495-notebooks/blob/main/notebooks/S10_Notebook10_API_Anatomy.ipynb) |
 | 11 | 11a: Giving AI "Hands": Tool Calling | [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/mankad-research/itao495-notebooks/blob/main/notebooks/S11_Notebook11a_Tool_Calling.ipynb) |
 | 11 | 11b: Build and Call an MCP Server | [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/mankad-research/itao495-notebooks/blob/main/notebooks/S11_Notebook11b_MCP_Server.ipynb) |
@@ -70,10 +71,11 @@ All project data is synthetic. Companies, people, products and messages are inve
 
 | Folder | What is in it | Used by |
 |---|---|---|
-| `data/p1_workflow_library/` | Six datasets of 40 items each (support emails, product reviews, expenses, meeting notes, sales leads, job postings), plus a README that explains each one | Project 1 |
+| `data/p1_workflow_library/` | Five datasets of 40 items each (product reviews, expenses, meeting notes, sales leads, job postings), plus a README that explains each one | Project 1 |
 | `data/p2_corpora/` | Three fictional document sets (an HR policy handbook, a university department handbook and a product manual), an example test set, and a README | Project 2 |
 | `data/p3/` | The Probe Bank for the trust audit. Posted when Project 3 opens | Project 3 |
 | `data/s02/` | `sales_orders.csv`, 240 invented orders. Notebook 2 reads it straight from GitHub, so there is nothing to download | Notebook 2, Exercise 4b |
+| `data/s07/` | The class demo's 12 invented emails, the rules file (`triage_rules.md`) and the rung 2 template. The notebook has its own copies, so these are for reading | Notebook 7 |
 
 To use a file in Colab, open it on GitHub, click the **Download raw file** button, and then upload it when the notebook asks (or drag it into the Files panel on the left side of Colab). To get everything at once, use **Code, then Download ZIP** at the top of this page.
 
@@ -82,6 +84,7 @@ To use a file in Colab, open it on GitHub, click the **Download raw file** butto
 - **First runs can be slow.** Notebooks 12, 13, 17 and 18, and the Project 2 template, install packages and download small open models (`distilgpt2` and `all-MiniLM-L6-v2`) the first time. Allow a few minutes.
 - **Notebook 18 downloads a public filing.** It fetches Apple's 2023 annual report (10-K) when it runs. If the download fails, the notebook tells you how to upload the PDF yourself.
 - **Notebook 11b pins an exact version** of the MCP library (`mcp==1.30.0`) so the code keeps working. Leave the pin as it is.
+- **Notebook 9, Part B uses Azure.** You need an Azure for Students account and two free Azure AI resources (Language and Content Safety). Their keys go in Colab Secrets, like the Groq key. Part A needs nothing but Colab. Delete your Azure resource group when you finish.
 - **Models and limits change.** If you see `model_decommissioned` or a rate-limit error, the troubleshooting table at the end of Notebook 1 explains the fix.
 
 ## Keys and safety
