@@ -149,6 +149,36 @@ footer { max-width: 1180px; margin: 0 auto; padding: 18px 24px 40px; color: var(
 .compare td { border: 0; padding: 2px 0; }
 .verdict { font-size: 19px; margin: 8px 0; }
 .btnrow.left { margin: 10px 0; }
+/* Dec 2026 clarity pass */
+.roadmap { margin: 14px 0 0; padding: 0; list-style: none; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px 16px; max-width: 900px; }
+@media (max-width: 760px) { .roadmap { grid-template-columns: 1fr; } }
+.roadmap li { font-size: 14px; border-left: 3px solid var(--line); padding: 2px 0 2px 10px; max-width: none; }
+.roadmap li b { color: var(--red-dark); }
+.dothis { border: 1.5px solid var(--ink); padding: 10px 16px 8px; margin: 14px 0; }
+.dothis h3 { margin: 2px 0 6px; font-size: 15px; letter-spacing: .04em; text-transform: uppercase; }
+.dothis ol { margin: 0; padding-left: 22px; }
+.dothis li { margin: 4px 0; }
+.howto { font-size: 14.5px; color: var(--ink-2); margin: 4px 0 8px; }
+.howto li { margin: 2px 0; }
+.tips { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin: 12px 0; }
+@media (max-width: 640px) { .tips { grid-template-columns: 1fr; } }
+.tips > div { border: 2px solid var(--red); padding: 10px 14px; }
+.tips .lab { font-size: 13px; font-weight: 700; text-transform: uppercase; letter-spacing: .05em; color: var(--ink-2); }
+.tips b.big { display: block; font-size: 30px; line-height: 1.15; }
+.tips p { margin: 4px 0 0; font-size: 14.5px; }
+.takeaway { background: var(--tint); padding: 10px 14px; margin: 12px 0; font-size: 16.5px; }
+details { margin: 8px 0; }
+details summary { cursor: pointer; color: var(--red-dark); font-size: 14.5px; }
+.inline-ctl { border: 1px solid var(--line); padding: 12px 14px 2px; margin: 12px 0; max-width: 520px; background: var(--wash); }
+.scale { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 6px; margin: 12px 0 6px; }
+@media (max-width: 760px) { .scale { grid-template-columns: 1fr; } }
+.scale div { padding: 8px 10px; font-size: 13.5px; line-height: 1.35; border-top: 4px solid var(--red); background: var(--wash); }
+.scale div b { display: block; font-size: 14.5px; margin-bottom: 2px; }
+.scale div:nth-child(1) { border-top-color: #555; } .scale div:nth-child(2) { border-top-color: #b33; }
+.qs { counter-reset: q; list-style: none; padding: 0; margin: 10px 0; }
+.qs li { counter-increment: q; position: relative; padding: 6px 0 6px 40px; border-bottom: 1px solid var(--line); max-width: 76ch; }
+.qs li::before { content: counter(q); position: absolute; left: 0; top: 6px; width: 28px; height: 28px; border-radius: 50%; background: var(--red); color: #fff; font-weight: 700; text-align: center; line-height: 28px; }
+.qs li small { display: block; color: var(--ink-2); font-size: 13.5px; }
 </style>
 </head>
 <body>
@@ -171,6 +201,15 @@ footer { max-width: 1180px; margin: 0 auto; padding: 18px 24px 40px; color: var(
     <p class="note">Session 6 lab, in pairs (about 15 minutes in class; finish the questions at home). No code, no API key.
     Every cost here is an illustrative assumption, not a Klarna figure: changing them is the point. The analytics: a cost model, a break-even and what-if (sensitivity) analysis.</p>
   </div>
+  <p style="margin:18px 0 0"><strong>How this page works.</strong> The panel on the right, <em>Your assumptions</em>, holds the numbers that drive every result on the page. Each part tells you which slider to move and what to look for. Work top to bottom:</p>
+  <ol class="roadmap">
+    <li><b>A</b> Which chats go to a person? (2 min)</li>
+    <li><b>B</b> The cost of one issue, AI first vs. person first (2 min)</li>
+    <li><b>C</b> How much worse can the AI get before it stops paying? (4 min)</li>
+    <li><b>D</b> Add the customers who leave (3 min)</li>
+    <li><b>E</b> Test Klarna's claims (2 min)</li>
+    <li><b>Your call</b>, then <b>F</b>: the general lesson (end of class and at home)</li>
+  </ol>
 </header>
 
 <div class="layout">
@@ -220,50 +259,92 @@ footer { max-width: 1180px; margin: 0 auto; padding: 18px 24px 40px; color: var(
 </section>
 
 <section id="c" aria-labelledby="h-c">
-  <h2 id="h-c"><span class="part">C</span>Find the break-even</h2>
-  <p>The break-even is where the AI-first cost equals the person-first cost. Hold everything else fixed and solve for one input at a time.</p>
-  <div class="callout" id="breakeven" aria-live="polite"></div>
-  <h3>Where the AI stops saving money</h3>
-  <p class="note">Cost per issue as the AI's repeat rate rises, for three escalation rates. Where a line crosses the dashed person-first line, the AI stops saving money.</p>
+  <h2 id="h-c"><span class="part">C</span>How much worse can the AI get before it stops paying?</h2>
+  <p>With the starting numbers, AI first is cheaper. Two things can erode that: <strong>more chats need a person</strong>
+  (the escalation rate goes up), or <strong>more AI answers fail and come back</strong> (the AI repeat rate goes up).
+  The <strong>tipping point</strong> (the break-even) is the value where AI first and person first cost the same.
+  Past it, a person is cheaper.</p>
+  <div class="tips" id="tips" aria-live="polite"></div>
+  <div class="dothis">
+    <h3>Do this</h3>
+    <ol>
+      <li>Read the two tipping points above. How much room does the AI have on each?</li>
+      <li>In the panel on the right, drag <strong>Chats escalated to a person</strong> up past its tipping point. Watch the verdict at the end of Part B flip. Then click <strong>Reset to the starting numbers</strong>.</li>
+      <li>Read the chart below, then the bar chart under it, and answer the check at the end of this part.</li>
+    </ol>
+  </div>
+  <h3>The repeat-rate tipping point, as a picture</h3>
+  <ul class="howto">
+    <li>The bottom axis is the AI repeat rate: the share of AI-first issues that come back.</li>
+    <li>Each solid line is the AI-first cost per issue at one escalation rate (blue is yours). The dashed line is the person-first cost.</li>
+    <li>Where a solid line climbs above the dashed line, a person is cheaper. The open circle is where your sliders are now.</li>
+  </ul>
   <div class="chart" id="chartBE"></div>
   <div class="legend" id="legendBE"></div>
-  <h3>Which input moves the answer most?</h3>
-  <p>Each input moves from half its value to one and a half times its value; everything else stays fixed. The longest bar is the input to get right.</p>
+  <h3>Which assumption matters most?</h3>
+  <p>Every assumption here is a guess. To see which guess matters, we make each one 50% smaller, then 50% larger, one at a time,
+  and see how far the AI-first cost per issue moves. <strong>The longest bar is the assumption to get right before you decide.</strong></p>
   <div class="chart" id="chartTornado"></div>
+  <p class="takeaway" id="tornadoSay" aria-live="polite"></p>
+  <details><summary>Show the numbers behind the bars</summary>
   <div class="tablewrap"><table id="swing">
-    <thead><tr><th>Input</th><th>Cost per issue at ×0.5</th><th>at ×1.5</th><th>Swing</th></tr></thead><tbody></tbody>
-  </table></div>
+    <thead><tr><th>Assumption</th><th>Cost per issue at half</th><th>at one and a half times</th><th>Moves the cost by</th></tr></thead><tbody></tbody>
+  </table></div></details>
   <div class="talk">
     <h3>Check before you move on</h3>
-    <p>Name the input that moves the cost per issue most. Is it the AI's price, or the <em>quality</em> of the AI's work (how often it escalates, how often issues come back)?</p>
+    <p>Name the assumption that moves the cost per issue most. Is it the AI's price per chat, or the <em>quality</em> of the AI's work (how often it needs a person, how often its answers come back)?</p>
   </div>
 </section>
 
 <section id="d" aria-labelledby="h-d">
-  <h2 id="h-d"><span class="part">D</span>The cost a ticket never shows</h2>
-  <p>Ticket costs leave out the customer. A customer whose problem comes back is more likely to leave, and a lost customer
-  costs far more than a support ticket. Set how many leave and what they are worth in the "Lost customers" sliders; the
-  page adds that to the cost of every repeat, for the AI and for people alike.</p>
-  <div class="callout" id="lost" aria-live="polite"></div>
+  <h2 id="h-d"><span class="part">D</span>Add the customers who leave</h2>
+  <p>So far a repeat costs only another ticket. But a customer whose problem comes back is more likely to take their business
+  elsewhere, and a lost customer costs far more than a ticket. Here you add that cost to <strong>every</strong> repeat, for the AI
+  and for people alike.</p>
+  <div class="inline-ctl">
+    <div class="ctl"><label for="s-leave">Customers with a repeat who leave <output id="o-leave"></output></label>
+      <input type="range" id="s-leave" min="0" max="50" step="1"><small>Starting value 10%: one in ten customers whose problem comes back stops using Klarna.</small></div>
+    <div class="ctl"><label for="s-value">Future profit from a customer who stays <output id="o-value"></output></label>
+      <input type="range" id="s-value" min="0" max="1000" step="10"><small>Starting value $300. So each repeat really costs the ticket plus 10% × $300 = $30 in lost profit.</small></div>
+  </div>
+  <div class="dothis">
+    <h3>Do this</h3>
+    <ol>
+      <li>With the starting values, compare the two columns below. Which number moved most?</li>
+      <li>Drag <strong>Customers with a repeat who leave</strong> to 0%, then to 20%. Watch the repeat-rate tipping point.</li>
+      <li>Answer the question in the grey box.</li>
+    </ol>
+  </div>
+  <div class="tablewrap"><table id="lostT">
+    <thead><tr><th></th><th>Ticket cost only (Part C)</th><th>Counting customers who leave</th></tr></thead><tbody></tbody>
+  </table></div>
+  <p class="takeaway" id="lostSay" aria-live="polite"></p>
   <div class="talk">
     <h3>Talk about it</h3>
-    <ul><li>How far did the break-even move? Why might a company see the saving in its support budget within a month, but see the lost customers only a year later, in a different team's numbers?</li></ul>
+    <ul><li>Why might a company see the saving in its support budget within a month, but see the lost customers only a year later, in a different team's numbers?</li></ul>
   </div>
 </section>
 
 <section id="e" aria-labelledby="h-e">
-  <h2 id="h-e"><span class="part">E</span>What did Klarna get wrong, or right?</h2>
-  <p>Klarna said the AI handled about two-thirds of chats (so about one-third escalated) and that repeat inquiries fell 25%.
-  In this model that means an AI repeat rate 25% <em>below</em> a person's. Try those claims, then a world where quality
-  was worse than claimed. What would have to be true for the 2025 reversal to make sense?</p>
-  <div class="btnrow left">
-    <button type="button" id="klarnaBtn">Try Klarna's claims</button>
-    <button type="button" id="worseBtn">Try quality worse than claimed (25% come back)</button>
-    <button type="button" id="resetBtn2">Back to the notebook's numbers</button>
+  <h2 id="h-e"><span class="part">E</span>Test Klarna's claims</h2>
+  <p>Klarna said the AI handled about two-thirds of chats, so about <strong>one-third escalated</strong>, and that
+  <strong>repeat inquiries fell 25%</strong>. In this model, that means the AI's repeat rate is 25% below a person's.
+  The table runs that claim, and a world where the AI's quality was worse than claimed, using your other assumptions
+  (including the customers who leave, from Part D).</p>
+  <div class="tablewrap"><table id="worlds">
+    <thead><tr><th>World</th><th>Escalated</th><th>AI repeat rate</th><th>AI first</th><th>Person first</th><th style="text-align:left">Verdict (per issue)</th></tr></thead><tbody></tbody>
+  </table></div>
+  <p class="note">Costs are per issue and count the customers who leave. "Klarna's claims" sets the AI repeat rate 25% below a person's (your person repeat rate × 0.75). Your sliders set everything else.</p>
+  <div class="dothis">
+    <h3>Do this</h3>
+    <ol>
+      <li>Compare the first and last rows. Only the AI's repeat rate differs. What happens to the verdict?</li>
+      <li>Ask: what would have to be true for Klarna to bring humans back in 2025? Which row looks more like that world?</li>
+      <li>Write one sentence below that uses a number from the table.</li>
+    </ol>
   </div>
-  <p id="eRead" aria-live="polite"></p>
   <div class="form">
-    <label for="f-klarna">My one sentence on Klarna <span class="hint">use a number from your model</span></label>
+    <label for="f-klarna">My one sentence on Klarna <span class="hint">use a number from the table</span></label>
     <textarea id="f-klarna"></textarea>
   </div>
 </section>
@@ -277,6 +358,13 @@ footer { max-width: 1180px; margin: 0 auto; padding: 18px 24px 40px; color: var(
     <thead><tr><th>Counting</th><th>AI first, per issue</th><th>Person first, per issue</th><th>Each month</th></tr></thead><tbody></tbody>
   </table></div>
   <p id="newBE"></p>
+  <div class="dothis">
+    <h3>Do this</h3>
+    <ol>
+      <li>Read the table: the first row counts only tickets, the second also counts the customers who leave. Do they agree?</li>
+      <li>Click <strong>Fill in my numbers</strong>, choose a decision, and write your two sentences.</li>
+    </ol>
+  </div>
   <p>Make the call: <strong>one number, one decision, two sentences</strong> a manager could act on.</p>
   <div class="form" id="form">
     <label for="f-number">Number <span class="hint">AI first vs. person first per issue, and the monthly difference</span></label>
@@ -288,12 +376,51 @@ footer { max-width: 1180px; margin: 0 auto; padding: 18px 24px 40px; color: var(
     <textarea id="f-two"></textarea>
     <label for="f-flip">What would flip it</label>
     <textarea id="f-flip"></textarea>
-    <p class="note">A good call names the number it rests on, and how you would check that number before committing.</p>
+    <details><summary>What makes a strong call?</summary>
+    <ul class="note">
+      <li><strong>The number is per resolved issue</strong>, for both options, plus what it adds up to in a month.</li>
+      <li><strong>It says which row you trust</strong> (ticket cost only, or counting the customers who leave) and why.</li>
+      <li><strong>The decision is specific.</strong> "Launch only if..." names the condition, the number that triggers it and how you would measure it, for example in a pilot on part of the traffic.</li>
+      <li><strong>"What would flip it" is a number</strong>, not "if things change".</li>
+    </ul></details>
+  </div>
+</section>
+
+<section id="f" aria-labelledby="h-f">
+  <h2 id="h-f"><span class="part">F</span>The general lesson: automate, co-pilot, or keep a person?</h2>
+  <p>Klarna's AI did its job on routine chats: fast answers, fewer repeat inquiries. What went wrong was the design
+  around it. Hard cases had no clear path to a person, no one owned the boundary between the AI and the people,
+  and cost was the main scorecard. A year later Klarna settled on a mix: the AI takes routine volume, people take
+  the exceptions, and a customer can always reach a person.</p>
+  <p>The lesson for any task, not just customer service: <strong>"automate or not" is the wrong question.</strong>
+  There is a range of ways to split the work, and the right point can differ from one kind of case to the next.
+  Part A's router is a small example: three tiers in one system.</p>
+  <div class="scale">
+    <div><b>Person only</b>No AI.</div>
+    <div><b>AI informs</b>The AI suggests; a person decides (the support agents in today's study).</div>
+    <div><b>AI drafts, person approves</b>Part A's tier 2.</div>
+    <div><b>AI acts, person takes exceptions</b>Klarna's 2025 model; Part A's tiers 1 and 3 together.</div>
+    <div><b>AI alone</b>The AI runs it; people set goals and check results.</div>
+  </div>
+  <p class="note">Scale adapted from Kaamfu (2025), "Klarna replaced 700 agents with AI and a year later they were rehiring humans" (a vendor blog: useful framework, read with that in mind).</p>
+  <h3>Five questions to ask before you automate any task</h3>
+  <ol class="qs">
+    <li><strong>What does a whole outcome cost?</strong> Count escalations, redos and customers lost, not just the price of one AI answer.<small>Parts B to D.</small></li>
+    <li><strong>What does one mistake cost, and who pays?</strong> A wrong balance is cheap; a wrong refund, loan or diagnosis is not.<small>Session 5: Zillow, Amazon, COMPAS.</small></li>
+    <li><strong>How fast would you see the mistakes?</strong> If errors show up only months later (customers who leave, homes that don't sell), keep a person closer to the work.<small>Part D.</small></li>
+    <li><strong>Can you tell the easy cases from the hard ones before acting?</strong> If yes, automate the easy tier and route the rest. If not, the AI should advise, not act.<small>Part A.</small></li>
+    <li><strong>Is there a way out, and who owns it?</strong> A path to a person, someone responsible for the exceptions, and a number you watch that would make you pull back.<small>Klarna, and your "what would flip it".</small></li>
+  </ol>
+  <p class="takeaway"><strong>Rule of thumb:</strong> automate the cases where mistakes are cheap, quick to spot and easy to fix. Keep a person in the loop where they are costly, slow to surface or need judgment and empathy. And never remove the path to a person.</p>
+  <div class="form">
+    <label for="f-apply">Apply it <span class="hint">pick a task outside customer service (coding invoices, screening résumés, drafting marketing emails, approving expense reports). Where on the scale would you put it, and which of the five questions decided it?</span></label>
+    <textarea id="f-apply"></textarea>
 
     <h3>Reflection questions (practice for Quiz 2, not graded)</h3>
-    <label for="q1">1. With your assumptions, what were the break-even escalation rate and the break-even repeat rate?</label><textarea id="q1"></textarea>
-    <label for="q2">2. Which input moved the cost per issue most, and what does that say about where to spend effort in an AI support deployment?</label><textarea id="q2"></textarea>
+    <label for="q1">1. With your assumptions, what were the two tipping points (the break-even escalation rate and the break-even AI repeat rate), on ticket cost alone and counting customers who leave?</label><textarea id="q1"></textarea>
+    <label for="q2">2. Which assumption moved the cost per issue most, and what does that say about where to spend effort in an AI support deployment?</label><textarea id="q2"></textarea>
     <label for="q3">3. Explain in two sentences why "cheap per chat" and "cheap per resolved issue" can give opposite answers.</label><textarea id="q3"></textarea>
+
     <div class="btnrow" style="margin-top:14px">
       <button type="button" class="primary" id="copyBtn">Copy my answers</button>
       <button type="button" id="dlBtn">Download my answers (.txt)</button>
@@ -320,20 +447,16 @@ footer { max-width: 1180px; margin: 0 auto; padding: 18px 24px 40px; color: var(
     <input type="range" id="s-hrep" min="0" max="30" step="0.25"><small>People make mistakes too.</small></div>
   <div class="ctl"><label for="s-redo">Cost to handle a repeat <output id="o-redo"></output></label>
     <input type="range" id="s-redo" min="0" max="20" step="0.25"><small>Usually by a person.</small></div>
-  <div class="ctl-group">Lost customers (Part D and Your call)</div>
-  <div class="ctl"><label for="s-leave">Customers with a repeat who leave <output id="o-leave"></output></label>
-    <input type="range" id="s-leave" min="0" max="50" step="1"></div>
-  <div class="ctl"><label for="s-value">Future profit from a customer who stays <output id="o-value"></output></label>
-    <input type="range" id="s-value" min="0" max="1000" step="10"></div>
+  <div class="ctl-group">Lost customers: set in <a href="#d">Part D</a></div>
   <div class="live" aria-live="polite" id="live"></div>
-  <div class="btnrow"><button type="button" id="resetBtn">Back to the notebook's numbers</button></div>
+  <div class="btnrow"><button type="button" id="resetBtn">Reset to the starting numbers</button></div>
 </aside>
 </div>
 
 <footer>
   <p>Every number on this page is computed in your browser with the same formulas as Notebook 6. Want to see the code?
   <a href="https://colab.research.google.com/github/mankad-research/itao495-notebooks/blob/main/notebooks/S06_Notebook6_Klarna_Escalation_Economics.ipynb">Open Notebook 6 in Colab</a> (optional).</p>
-  <p>Sources: Klarna press release, Feb 27, 2024; Siemiatkowski interview with Bloomberg, as reported by Entrepreneur, May 9, 2025. All costs are illustrative assumptions.</p>
+  <p>Sources: Klarna press release, Feb 27, 2024; Siemiatkowski interview with Bloomberg, as reported by Entrepreneur, May 9, 2025; Kaamfu, "Klarna replaced 700 agents with AI and a year later they were rehiring humans" (2025; Part F's scale). All costs are illustrative assumptions.</p>
 </footer>
 
 <script>
@@ -491,7 +614,7 @@ function newLineBE(A) { return breakEvenRep(A, trueRedo(A), NEW_LINE.esc); }
     const lo = Math.min(...rows.map(r => r.low)), hi = Math.max(...rows.map(r => r.high));
     const pad = (hi - lo) * 0.08 || 0.5, x0 = Math.max(0, lo - pad), x1 = hi + pad;
     const X = v => m.l + (v - x0) / (x1 - x0) * (W - m.l - m.r);
-    let s = `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="How much each input moves the AI-first cost per issue">`;
+    let s = `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="How much each assumption moves the AI-first cost per issue">`;
     s += `<line x1="${X(base)}" x2="${X(base)}" y1="${m.t - 10}" y2="${H - 20}" stroke="var(--ink)" stroke-width="1.5"/><text x="${X(base)}" y="${m.t - 6}" text-anchor="start" font-size="12" fill="var(--ink-2)" dx="6">now ${d2(base)}</text>`;
     rows.forEach((r, i) => {
       const y = m.t + 6 + i * (rowH + 10);
@@ -507,6 +630,9 @@ function newLineBE(A) { return breakEvenRep(A, trueRedo(A), NEW_LINE.esc); }
       rc.addEventListener("pointerleave", () => hideTip(el));
     });
     $("swing").tBodies[0].innerHTML = rows.map(r => `<tr><td>${r.label}</td><td>${d2(r.low)}</td><td>${d2(r.high)}</td><td>${d2(r.swing)}</td></tr>`).join("");
+    const priceRow = rows.find(r => r.label === "AI cost per chat");
+    $("tornadoSay").innerHTML = `Biggest mover: <strong>${rows[0].label.toLowerCase()}</strong>, which moves the AI-first cost by ${d2(rows[0].swing)} per issue. ` +
+      `The AI's own price per chat moves it by only ${d2(priceRow.swing)}.`;
   }
 
   // ---------- update
@@ -516,7 +642,7 @@ function newLineBE(A) { return breakEvenRep(A, trueRedo(A), NEW_LINE.esc); }
     $("o-rep").textContent = pcs(a.rep); $("o-hrep").textContent = pcs(a.hrep); $("o-redo").textContent = d2(a.redo);
     $("o-leave").textContent = pcs(a.leave); $("o-value").textContent = d0(a.value);
     const ai = costAI(a), hu = costPerson(a), sav = hu - ai;
-    $("live").innerHTML = `<div class="row">Cost per issue</div><div class="big">${d2(ai)} vs. ${d2(hu)}</div><div class="row">AI first vs. person first (ticket cost only)</div>`;
+    $("live").innerHTML = `<div class="row">Cost per issue</div><div class="big">${d2(ai)} vs. ${d2(hu)}</div><div class="row">AI first vs. person first (ticket cost only; Part D adds lost customers)</div>`;
 
     $("compare").innerHTML = `<div><span>AI first</span><b class="big">${d2(ai)}</b><table>
       <tr><td>AI</td><td>${d2(a.ai)}</td></tr><tr><td>Escalations (${pcs(a.esc)} × ${d2(a.human)})</td><td>${d2(a.esc * a.human)}</td></tr>
@@ -529,17 +655,39 @@ function newLineBE(A) { return breakEvenRep(A, trueRedo(A), NEW_LINE.esc); }
       : `The AI <strong>costs ${d2(-sav)} more per issue</strong>: at ${ISSUES_PER_MONTH.toLocaleString("en-US")} issues a month, ${d0(-sav * ISSUES_PER_MONTH)} a month extra.`;
 
     const be = breakEvenEsc(a), br = breakEvenRep(a);
-    const say = (v, what) => v > 1 ? `never, even at 100% ${what}` : v < 0 ? `already: it costs more at any ${what}` : `at <strong>${pc(v)}</strong> ${what}`;
-    $("breakeven").innerHTML = `With repeats at ${pcs(a.rep)}, the AI stops saving money ${say(be, "escalation")}.<br>` +
-      `With escalations at ${pcs(a.esc)}, the AI stops saving money ${say(br, "AI repeat rate")} (a person's is ${pcs(a.hrep)}).`;
+    const tipTile = (label, v, now, what) => {
+      const head = v > 1 ? "Never" : v < 0 ? "Already past" : pc(v);
+      const body = v > 1 ? `Even at 100% ${what}, the AI stays cheaper. You are at ${pcs(now)}.`
+        : v < 0 ? `The AI already costs more than a person at any ${what}. You are at ${pcs(now)}.`
+        : v >= now ? `You are at ${pcs(now)}, so the AI has <strong>${Math.round((v - now) * 100)} percentage points</strong> of room before a person is cheaper.`
+        : `You are at ${pcs(now)}: <strong>past the tipping point by ${Math.round((now - v) * 100)} points</strong>, so a person is cheaper.`;
+      return `<div><span class="lab">${label}</span><b class="big">${head}</b><p>${body}</p></div>`;
+    };
+    $("tips").innerHTML = tipTile("Escalation tipping point", be, a.esc, "escalation") +
+      tipTile("AI repeat-rate tipping point", br, a.rep, "AI repeat rate") +
+      `<p class="note" style="grid-column:1/-1;margin:0">Each tipping point holds the other assumptions where your sliders are. A person's repeat rate is ${pcs(a.hrep)}.</p>`;
     beChart(a); tornado(a);
 
-    const tr = trueRedo(a), aiF = costAI(a, { redo: tr }), huF = costPerson(a, { redo: tr }), brF = breakEvenRep(a, tr);
-    $("lost").innerHTML = `True cost of a repeat: <strong>${d2(tr)}</strong> (ticket ${d2(a.redo)} + lost customers ${d2(a.leave * a.value)}).<br>` +
-      `Cost per issue, counting lost customers: AI first <strong>${d2(aiF)}</strong> vs. person first <strong>${d2(huF)}</strong>.<br>` +
-      `<b class="big">Break-even AI repeat rate: ${pc(br)} on ticket cost alone, ${pc(brF)} counting lost customers.</b> (A person's repeat rate is ${pcs(a.hrep)}.)`;
+    const tr = trueRedo(a), aiF = costAI(a, { redo: tr }), huF = costPerson(a, { redo: tr }), brF = breakEvenRep(a, tr), beF = breakEvenEsc({ ...a, redo: tr });
+    const tp = v => v > 1 ? "never" : v < 0 ? "already past" : pc(v);
+    $("lostT").tBodies[0].innerHTML =
+      `<tr><td>Cost of one repeat</td><td>${d2(a.redo)}</td><td>${d2(tr)} <span class="note">(${d2(a.redo)} + ${pcs(a.leave)} × ${d0(a.value)})</span></td></tr>` +
+      `<tr><td>AI first, per issue</td><td>${d2(ai)}</td><td>${d2(aiF)}</td></tr>` +
+      `<tr><td>Person first, per issue</td><td>${d2(hu)}</td><td>${d2(huF)}</td></tr>` +
+      `<tr class="hl"><td>AI repeat-rate tipping point</td><td>${tp(br)}</td><td>${tp(brF)}</td></tr>` +
+      `<tr><td>Escalation tipping point</td><td>${tp(be)}</td><td>${tp(beF)}</td></tr>`;
+    $("lostSay").innerHTML = (a.leave * a.value === 0) ? `With no customers leaving, the two columns match. Move the sliders above to add them.` : (brF >= 0 && brF <= 1 && br > brF)
+      ? `Counting the customers who leave, the AI can let only <strong>${pc(brF)}</strong> of its issues come back before a person is cheaper, down from ${tp(br)} on ticket cost alone. A repeat now costs ${d2(tr)}, not ${d2(a.redo)}, so the AI's quality matters far more than its price.`
+      : `Counting the customers who leave, a repeat costs ${d2(tr)} instead of ${d2(a.redo)}. AI first ${d2(aiF)} vs. person first ${d2(huF)} per issue.`;
 
-    $("eRead").innerHTML = `Right now: ${pcs(a.esc)} escalated, ${pcs(a.rep)} of AI issues come back. Counting lost customers, AI first costs ${d2(aiF)} per issue against ${d2(huF)} for a person, so the AI ${aiF < huF ? "<strong>saves</strong> " + d2(huF - aiF) : "<strong>costs " + d2(aiF - huF) + " more</strong>"} per issue.`;
+    const worlds = [["Klarna's claims", 0.33, 0.75 * a.hrep, ""],
+                    ["Your sliders now", a.esc, a.rep, ""],
+                    ["Quality worse than claimed", 0.33, 0.25, ""]];
+    $("worlds").tBodies[0].innerHTML = worlds.map(([name, e, r, note]) => {
+      const x = costAI(a, { esc: e, rep: r, redo: tr }), y = huF;
+      const v = x < y ? `<span style="color:var(--good)">AI saves <strong>${d2(y - x)}</strong></span>` : `<span style="color:var(--red-dark)">AI costs <strong>${d2(x - y)} more</strong></span>`;
+      return `<tr><td style="white-space:nowrap">${name}</td><td>${pcs(e)}</td><td>${pcs(r)}${note ? ` <span class="note">(${note})</span>` : ""}</td><td>${d2(x)}</td><td>${d2(y)}</td><td style="text-align:left">${v}</td></tr>`;
+    }).join("");
 
     const nl = newLine(a);
     $("newline").tBodies[0].innerHTML = nl.map(r => `<tr><td>${r.label}</td><td>${d2(r.ai)}</td><td>${d2(r.hu)}</td><td>${r.monthly >= 0 ? "AI saves " + d0(r.monthly) : "AI costs an extra " + d0(-r.monthly)}</td></tr>`).join("");
@@ -549,12 +697,9 @@ function newLineBE(A) { return breakEvenRep(A, trueRedo(A), NEW_LINE.esc); }
   }
   Object.values(S).forEach(el => el.addEventListener("input", update));
   $("resetBtn").addEventListener("click", () => setA(BASE));
-  $("resetBtn2").addEventListener("click", () => setA(BASE));
-  $("klarnaBtn").addEventListener("click", () => { const a = A(); setA({ ...a, esc: 0.33, rep: +(0.75 * a.hrep).toFixed(4) }); });
-  $("worseBtn").addEventListener("click", () => { const a = A(); setA({ ...a, esc: 0.33, rep: 0.25 }); });
 
   // ---------- answers
-  const FIELDS = ["f-klarna", "f-number", "f-decision", "f-two", "f-flip", "q1", "q2", "q3"];
+  const FIELDS = ["f-klarna", "f-number", "f-decision", "f-two", "f-flip", "f-apply", "q1", "q2", "q3"];
   const KEY = "itao495-s6-lab-answers";
   function save() { try { localStorage.setItem(KEY, JSON.stringify(Object.fromEntries(FIELDS.map(f => [f, $(f).value])))); } catch (e) { } }
   try { const s = JSON.parse(localStorage.getItem(KEY) || "{}"); FIELDS.forEach(f => { if (s[f]) $(f).value = s[f]; }); } catch (e) { }
