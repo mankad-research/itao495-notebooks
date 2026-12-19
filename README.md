@@ -35,18 +35,18 @@ Sessions that are not listed do not have a notebook in this repository.
 | 2 | Python for Business Readers (with an R bridge and a practice set) | [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/mankad-research/itao495-notebooks/blob/main/notebooks/S02_Notebook2_Python_for_Business.ipynb) |
 | 5 | Build It, Break It, Audit It | [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/mankad-research/itao495-notebooks/blob/main/notebooks/S05_Notebook5_Build_Break_Audit.ipynb) |
 | 7 | The class demo: One Task, Four Rungs (rerun it after class) | [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/mankad-research/itao495-notebooks/blob/main/notebooks/S07_Notebook7_Four_Rung_Demo.ipynb) |
-| 9 | The Cloud, Hands On: Colab and AI Services on Azure | [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/mankad-research/itao495-notebooks/blob/main/notebooks/S09_Notebook9_Colab_Rented_Computer.ipynb) |
-| 10 | Anatomy of an API Call | [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/mankad-research/itao495-notebooks/blob/main/notebooks/S10_Notebook10_API_Anatomy.ipynb) |
-| 11 | 11a: Giving AI "Hands": Tool Calling | [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/mankad-research/itao495-notebooks/blob/main/notebooks/S11_Notebook11a_Tool_Calling.ipynb) |
-| 11 | 11b: Build and Call an MCP Server | [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/mankad-research/itao495-notebooks/blob/main/notebooks/S11_Notebook11b_MCP_Server.ipynb) |
-| 12 | Inside the Black Box | [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/mankad-research/itao495-notebooks/blob/main/notebooks/S12_Notebook12_Inside_the_Black_Box.ipynb) |
-| 13 | Fine-Tuning and RLHF: Shaping Model Behavior | [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/mankad-research/itao495-notebooks/blob/main/notebooks/S13_Notebook13_FineTuning_RLHF.ipynb) |
-| 15 | 15a: Workflows Before Agents (five patterns in plain Python) | [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/mankad-research/itao495-notebooks/blob/main/notebooks/S15_Notebook15a_Workflow_Patterns.ipynb) |
-| 15 | 15b: Building an Agent Loop From Scratch | [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/mankad-research/itao495-notebooks/blob/main/notebooks/S15_Notebook15b_Agent_Loop.ipynb) |
-| 16 | Prompt Engineering Practicum | [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/mankad-research/itao495-notebooks/blob/main/notebooks/S16_Notebook16_Prompt_Engineering.ipynb) |
-| 17 | Embeddings: Teaching a Computer What "Similar" Means | [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/mankad-research/itao495-notebooks/blob/main/notebooks/S17_Notebook17_Embeddings_Retrieval.ipynb) |
-| 18 | Build a RAG System on a Real Filing | [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/mankad-research/itao495-notebooks/blob/main/notebooks/S18_Notebook18_RAG_System.ipynb) |
-| 19 | Skills Files and AGENTS.md: A Working Harness | [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/mankad-research/itao495-notebooks/blob/main/notebooks/S19_Notebook19_Skills_AGENTS_md.ipynb) |
+| 8 | Inside the Black Box | [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/mankad-research/itao495-notebooks/blob/main/notebooks/S08_Notebook8_Inside_the_Black_Box.ipynb) |
+| 9 | Anatomy of an API Call | [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/mankad-research/itao495-notebooks/blob/main/notebooks/S09_Notebook9_API_Anatomy.ipynb) |
+| 10 | 10a: Giving AI "Hands": Tool Calling | [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/mankad-research/itao495-notebooks/blob/main/notebooks/S10_Notebook10a_Tool_Calling.ipynb) |
+| 10 | 10b: Build and Call an MCP Server | [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/mankad-research/itao495-notebooks/blob/main/notebooks/S10_Notebook10b_MCP_Server.ipynb) |
+| 11 | Fine-Tuning and RLHF: Shaping Model Behavior | [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/mankad-research/itao495-notebooks/blob/main/notebooks/S11_Notebook11_FineTuning_RLHF.ipynb) |
+| 13 | 13a: Workflows Before Agents (five patterns in plain Python) | [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/mankad-research/itao495-notebooks/blob/main/notebooks/S13_Notebook13a_Workflow_Patterns.ipynb) |
+| 13 | 13b: Building an Agent Loop From Scratch | [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/mankad-research/itao495-notebooks/blob/main/notebooks/S13_Notebook13b_Agent_Loop.ipynb) |
+| 14 | Prompt Engineering Practicum | [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/mankad-research/itao495-notebooks/blob/main/notebooks/S14_Notebook14_Prompt_Engineering.ipynb) |
+| 15 | Embeddings: Teaching a Computer What "Similar" Means | [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/mankad-research/itao495-notebooks/blob/main/notebooks/S15_Notebook15_Embeddings_Retrieval.ipynb) |
+| 16 | Build a RAG System on a Real Filing | [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/mankad-research/itao495-notebooks/blob/main/notebooks/S16_Notebook16_RAG_System.ipynb) |
+| 17 | Skills Files and AGENTS.md: A Working Harness | [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/mankad-research/itao495-notebooks/blob/main/notebooks/S17_Notebook17_Skills_AGENTS_md.ipynb) |
+| 19 | The Cloud, Hands On: Colab and AI Services on Azure | [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/mankad-research/itao495-notebooks/blob/main/notebooks/S19_Notebook19_Colab_Rented_Computer.ipynb) |
 | 21 | Hallucination Probe | [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/mankad-research/itao495-notebooks/blob/main/notebooks/S21_Notebook21_Hallucination_Probe.ipynb) |
 | 22 | 22b: What "Learning From Data" Actually Means (Overfitting) | [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/mankad-research/itao495-notebooks/blob/main/notebooks/S22_Notebook22b_Overfitting.ipynb) |
 | 22 | 22c: Prompt Sensitivity | [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/mankad-research/itao495-notebooks/blob/main/notebooks/S22_Notebook22c_Prompt_Sensitivity.ipynb) |
@@ -81,10 +81,10 @@ To use a file in Colab, open it on GitHub, click the **Download raw file** butto
 
 ## Good to know
 
-- **First runs can be slow.** Notebooks 12, 13, 17 and 18, and the Project 2 template, install packages and download small open models (`distilgpt2` and `all-MiniLM-L6-v2`) the first time. Allow a few minutes.
-- **Notebook 18 downloads a public filing.** It fetches Apple's 2023 annual report (10-K) when it runs. If the download fails, the notebook tells you how to upload the PDF yourself.
-- **Notebook 11b pins an exact version** of the MCP library (`mcp==1.30.0`) so the code keeps working. Leave the pin as it is.
-- **Notebook 9, Part B uses Azure.** You need an Azure for Students account and two free Azure AI resources (Language and Content Safety). Their keys go in Colab Secrets, like the Groq key. Part A needs nothing but Colab. Delete your Azure resource group when you finish.
+- **First runs can be slow.** Notebooks 8, 11, 15 and 16, and the Project 2 template, install packages and download small open models (`distilgpt2` and `all-MiniLM-L6-v2`) the first time. Allow a few minutes.
+- **Notebook 16 downloads a public filing.** It fetches Apple's 2023 annual report (10-K) when it runs. If the download fails, the notebook tells you how to upload the PDF yourself.
+- **Notebook 10b pins an exact version** of the MCP library (`mcp==1.30.0`) so the code keeps working. Leave the pin as it is.
+- **Notebook 19, Part B uses Azure.** You need an Azure for Students account and two free Azure AI resources (Language and Content Safety). Their keys go in Colab Secrets, like the Groq key. Part A needs nothing but Colab. Delete your Azure resource group when you finish.
 - **Models and limits change.** If you see `model_decommissioned` or a rate-limit error, the troubleshooting table at the end of Notebook 1 explains the fix.
 
 ## Keys and safety
@@ -103,3 +103,5 @@ data/        practice data for the projects
 ```
 
 Slides, quizzes and other instructor materials are not part of this repository. If you find a bug or something that does not run, email Professor Mankad at smankad@ncsu.edu.
+
+successfully downloaded text file (SHA: 7504af7e6934180b16619acc75201d82a4830584)
