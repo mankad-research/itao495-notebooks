@@ -1,35 +1,13 @@
 # Workflow Library (Project 1: Automate One Task)
 
-Five datasets, 40 items each. Pick one, run an AI model on all 40 items, hand-label 20 of the outputs, then compute accuracy and cost.
+Three datasets, 40 invented items each. **Read the Appendix of the Project 1 brief (`Project1_Brief.docx`, on Moodle) before choosing.** It describes each dataset's company and setting, who does the task today, the starting volume, what the model should return, what counts as correct, and what to think about when choosing.
 
-**All data is synthetic.** Companies, people, products, and messages are invented. Any resemblance to real ones is coincidence, and no real personal data is used.
+| File | Task | Suggested JSON keys |
+|---|---|---|
+| `product_reviews.csv` | Sentiment and main topic of a product review (Northwind Outfitters) | `sentiment`, `main_topic` |
+| `meeting_notes.csv` | Action items ("Owner: task") from meeting notes | `action_items` (list), `n_action_items` |
+| `job_posting_skills.csv` | Required skills from a job posting | `required_skills` (list) |
 
-## Datasets
+Each file has one `id` column. Match model outputs to items by `id`.
 
-| Dataset | Model should | Suggested JSON keys | Counts as correct |
-|---|---|---|---|
-| product_reviews | Classify sentiment (positive, neutral, negative) and main topic (quality, price, shipping, support, usability) | `sentiment`, `main_topic` | Both fields are right |
-| expense_categorization | Assign one category: Travel, Meals, Software, Office Supplies, Marketing, Training, Other | `category` | Category is right |
-| meeting_notes | List action items as "Owner: task" and count them | `action_items` (list), `n_action_items` | Count is right and each item has the right owner and task (wording can differ) |
-| lead_qualification | Label the inquiry hot, warm, or cold and give a one-sentence reason | `label`, `reason` | Label is right and the reason cites the rubric accurately |
-| job_posting_skills | Extract only skills stated as required | `required_skills` (list) | All required skills found (paraphrase is fine) and no nice-to-have skills included |
-
-Each dataset has one `id` column. Match model output to items by `id`.
-
-## Definitions used when the data was written
-
-- **Review main topic:** the aspect that drives the reviewer's opinion.
-- **Action item:** a future task that a named person commits to or is assigned. Past work, hypothetical ideas, cancelled plans, and tasks with no named owner do not count.
-- **Required skills:** skills the posting states as required, must-have, or needed. Preferred, bonus, plus, and nice-to-have skills do not count. Degrees, years of experience, and physical requirements are not skills.
-
-## Lead rubric
-
-- **Hot:** budget stated or clearly approved, AND decision timeline within 60 days, AND the writer is a decision-maker or has one involved.
-- **Warm:** genuine interest but missing one of those three.
-- **Cold:** vague, student or researcher, competitor fishing, or no buying signal.
-
-## Labeling your 20 outputs
-
-Hand-label 20 model outputs yourselves. Read the original item, decide whether the model's output is correct, and note your reasoning.
-
-About 30% of items are deliberately tricky (sarcasm, mixed opinions, missing information, near-miss leads, "nice to have" mixed in with required skills). Reasonable people can disagree on a few, so write down your judgment calls.
+**All data is synthetic.** Companies, people, products and messages are invented. Any resemblance to real ones is coincidence, and no real personal data is used.

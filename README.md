@@ -71,7 +71,7 @@ All project data is synthetic. Companies, people, products and messages are inve
 
 | Folder | What is in it | Used by |
 |---|---|---|
-| `data/p1_workflow_library/` | Five datasets of 40 items each (product reviews, expenses, meeting notes, sales leads, job postings), plus a README that explains each one | Project 1 |
+| `data/p1_workflow_library/` | Three datasets of 40 items each (product reviews, meeting notes, job postings). The Appendix of the Project 1 brief (on Moodle) describes each one | Project 1 |
 | `data/p2_corpora/` | Three fictional document sets (an HR policy handbook, a university department handbook and a product manual), an example test set, and a README | Project 2 |
 | `data/p3/` | The Probe Bank for the trust audit. Posted when Project 3 opens | Project 3 |
 | `data/s02/` | `sales_orders.csv`, 240 invented orders. Notebook 2 reads it straight from GitHub, so there is nothing to download | Notebook 2, Exercise 4b |
