@@ -14,6 +14,6 @@ All three corpora are synthetic. Organizations, products, people, and policies a
 3. Use `Example_Test_Set_HR_Handbook.csv` as a model of the format.
 
 ## Other options
-- The Apple 10-K from Notebook 16 (Session 16) is a fourth option.
+- The Apple 10-K from Notebook 17 (Session 17) is a fourth option.
 - You may propose a public document set (for example, a city code, a university catalog, or a product manual) for instructor approval before you begin. It should run roughly 2,000 to 10,000 words and be free to use.
 

@@ -4,7 +4,7 @@ Colab notebooks, project templates and practice data for **ITAO 495, AI Models a
 
 **Faculty:** Shawn Mankad
 
-The notebooks are hands-on labs. You call real language models from code, build small tools and agents, and then test how well they hold up. Three labs (Sessions 4, 6 and 22, Lab 1) are interactive web pages instead: they open in your browser, with no Colab and no key. No coding background is assumed. Notebook 1 sets you up, and Notebook 2 teaches the Python you need. Notebook 2 also has a translation sheet for students who already know R, and a 15-problem practice set that checks your answers.
+The notebooks are hands-on labs. You call real language models from code, build small tools and agents, and then test how well they hold up. Three labs (Sessions 4, 6 and 15) are interactive web pages instead: they open in your browser, with no Colab and no key. No coding background is assumed. Notebook 1 sets you up, and Notebook 2 teaches the Python you need. Notebook 2 also has a translation sheet for students who already know R, and a 15-problem practice set that checks your answers.
 
 ## Quick start
 
@@ -23,7 +23,7 @@ These labs are business arithmetic, not model calls, so they run as web pages: m
 |---|---|---|
 | 4 | The Economics of Cheap Prediction (fraud thresholds) | [Open the lab](https://mankad-research.github.io/itao495-notebooks/labs/S04_Lab_Economics_of_Prediction.html) |
 | 6 | Klarna: When Does the AI Actually Save Money? | [Open the lab](https://mankad-research.github.io/itao495-notebooks/labs/S06_Lab_Klarna_Escalation_Economics.html) |
-| 22 | Lab 1: Audit by Group, Accuracy for Whom? | [Open the lab](https://mankad-research.github.io/itao495-notebooks/labs/S22_Lab_Audit_by_Group.html) |
+| 15 | Audit by Group, Accuracy for Whom? | [Open the lab](https://mankad-research.github.io/itao495-notebooks/labs/S15_Lab_Audit_by_Group.html) |
 
 ## Notebooks by session
 
@@ -45,14 +45,13 @@ Sessions that are not listed do not have a notebook in this repository.
 | 13 | 13a: Workflows Before Agents (five patterns in plain Python) | [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/mankad-research/itao495-notebooks/blob/main/notebooks/S13_Notebook13a_Workflow_Patterns.ipynb) |
 | 13 | 13b: Building an Agent Loop From Scratch | [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/mankad-research/itao495-notebooks/blob/main/notebooks/S13_Notebook13b_Agent_Loop.ipynb) |
 | 14 | Prompt Engineering Practicum | [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/mankad-research/itao495-notebooks/blob/main/notebooks/S14_Notebook14_Prompt_Engineering.ipynb) |
-| 15 | Embeddings: Teaching a Computer What "Similar" Means | [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/mankad-research/itao495-notebooks/blob/main/notebooks/S15_Notebook15_Embeddings_Retrieval.ipynb) |
-| 16 | Build a RAG System on a Real Filing | [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/mankad-research/itao495-notebooks/blob/main/notebooks/S16_Notebook16_RAG_System.ipynb) |
-| 17 | Skills Files and AGENTS.md: A Working Harness | [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/mankad-research/itao495-notebooks/blob/main/notebooks/S17_Notebook17_Skills_AGENTS_md.ipynb) |
-| 19 | The Cloud, Hands On: Colab and AI Services on Azure | [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/mankad-research/itao495-notebooks/blob/main/notebooks/S19_Notebook19_Colab_Rented_Computer.ipynb) |
-| 21 | Hallucination Probe | [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/mankad-research/itao495-notebooks/blob/main/notebooks/S21_Notebook21_Hallucination_Probe.ipynb) |
-| 22 | 22b: What "Learning From Data" Actually Means (Overfitting) | [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/mankad-research/itao495-notebooks/blob/main/notebooks/S22_Notebook22b_Overfitting.ipynb) |
-| 22 | 22c: Prompt Sensitivity | [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/mankad-research/itao495-notebooks/blob/main/notebooks/S22_Notebook22c_Prompt_Sensitivity.ipynb) |
-| 22 | 22d: Explainability: Can You Tell the Customer Why? | [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/mankad-research/itao495-notebooks/blob/main/notebooks/S22_Notebook22d_Explainability.ipynb) |
+| 15 | 15a: Prompt Sensitivity | [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/mankad-research/itao495-notebooks/blob/main/notebooks/S15_Notebook15a_Prompt_Sensitivity.ipynb) |
+| 15 | 15b: What "Learning From Data" Actually Means (Overfitting; try it at home) | [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/mankad-research/itao495-notebooks/blob/main/notebooks/S15_Notebook15b_Overfitting.ipynb) |
+| 15 | 15c: Explainability: Can You Tell the Customer Why? (optional) | [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/mankad-research/itao495-notebooks/blob/main/notebooks/S15_Notebook15c_Explainability.ipynb) |
+| 16 | Hallucination Probe | [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/mankad-research/itao495-notebooks/blob/main/notebooks/S16_Notebook16_Hallucination_Probe.ipynb) |
+| 17 | Build a RAG System on a Real Filing | [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/mankad-research/itao495-notebooks/blob/main/notebooks/S17_Notebook17_RAG_System.ipynb) |
+| 18 | Skills Files and AGENTS.md: A Working Harness | [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/mankad-research/itao495-notebooks/blob/main/notebooks/S18_Notebook18_Skills_AGENTS_md.ipynb) |
+| 20 | The Cloud, Hands On: Colab and AI Services on Azure | [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/mankad-research/itao495-notebooks/blob/main/notebooks/S20_Notebook20_Colab_Rented_Computer.ipynb) |
 | 23 | A Mini Evaluation Harness | [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/mankad-research/itao495-notebooks/blob/main/notebooks/S23_Notebook23_Eval_Harness.ipynb) |
 | 24 | 24a: Injection Sandbox: Attacking a Toy Agent (Safely) | [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/mankad-research/itao495-notebooks/blob/main/notebooks/S24_Notebook24a_Injection_Sandbox.ipynb) |
 | 24 | 24b: Enterprise Guardrails: Answer Only When the Sources Support It | [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/mankad-research/itao495-notebooks/blob/main/notebooks/S24_Notebook24b_Enterprise_Guardrails.ipynb) |
@@ -83,10 +82,10 @@ To use a file in Colab, open it on GitHub, click the **Download raw file** butto
 
 ## Good to know
 
-- **First runs can be slow.** Notebooks 8, 9, 15 and 16, and the Project 2 template, install packages and download small open models (`distilgpt2` and `all-MiniLM-L6-v2`) the first time. Allow a few minutes.
-- **Notebook 16 downloads a public filing.** It fetches Apple's 2023 annual report (10-K) when it runs. If the download fails, the notebook tells you how to upload the PDF yourself.
+- **First runs can be slow.** Notebooks 8, 9 and 17, and the Project 2 template, install packages and download small open models (`distilgpt2` and `all-MiniLM-L6-v2`) the first time. Allow a few minutes.
+- **Notebook 17 downloads a public filing.** It fetches Apple's 2023 annual report (10-K) when it runs. If the download fails, the notebook tells you how to upload the PDF yourself.
 - **Notebook 12b pins an exact version** of the MCP library (`mcp==1.30.0`) so the code keeps working. Leave the pin as it is.
-- **Notebook 19, Part B uses Azure.** You need an Azure for Students account and two free Azure AI resources (Language and Content Safety). Their keys go in Colab Secrets, like the Groq key. Part A needs nothing but Colab. Delete your Azure resource group when you finish.
+- **Notebook 20, Part B uses Azure.** You need an Azure for Students account and two free Azure AI resources (Language and Content Safety). Their keys go in Colab Secrets, like the Groq key. Part A needs nothing but Colab. Delete your Azure resource group when you finish.
 - **Models and limits change.** If you see `model_decommissioned` or a rate-limit error, the troubleshooting table at the end of Notebook 1 explains the fix.
 
 ## Keys and safety

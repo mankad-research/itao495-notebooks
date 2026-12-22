@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Session 22 lab: Audit by group, accuracy for whom?</title>
+<title>Session 15 lab: Audit by group, accuracy for whom?</title>
 <style>
 
 :root {
@@ -132,7 +132,7 @@ footer { max-width: 1180px; margin: 0 auto; padding: 18px 24px 40px; color: var(
 .sr { position: absolute; left: -9999px; }
 @media print { .judgment { position: static; } .band { -webkit-print-color-adjust: exact; print-color-adjust: exact; } }
 
-/* Session 22: one column, no side panel */
+/* Session 15: one column, no side panel */
 .layout { grid-template-columns: minmax(0, 1fr); max-width: 900px; }
 header.hero { max-width: 900px; }
 footer { max-width: 900px; }
@@ -155,7 +155,7 @@ tr.worst td { background: var(--tint); font-weight: 700; }
   groups than for others. Run the same kind of audit on this vendor's results.</p>
   <div class="produce">
     <p><strong>What you will produce:</strong> a fairness audit: error rates by group (and groups within groups), with how many cases sit behind each rate.</p>
-    <p class="note">Session 22, Lab 1, in pairs (about 12 minutes). No code, no API key. The data are synthetic and the vendor is fictional.
+    <p class="note">Session 15 lab, in pairs (about 15 minutes). No code, no API key. The data are synthetic and the vendor is fictional.
     The analytics: fairness metrics by group, and how sample size limits what a rate can tell you.</p>
   </div>
 </header>
@@ -233,7 +233,7 @@ tr.worst td { background: var(--tint); font-weight: 700; }
 
 <section id="call" aria-labelledby="h-call">
   <h2 id="h-call">Your call: what goes in the audit report?</h2>
-  <p>Your manager will read one sentence. Start from your Part C finding; you will add the rewording result from Notebook 22c later in the session.
+  <p>Your manager will read one sentence. Start from your Part C finding; then add the rewording result from Notebook 15a.
   Make the call: <strong>one number, one decision, two sentences</strong> a manager could act on.</p>
   <div class="form" id="form">
     <label for="f-number">Number <span class="hint">the worst group's error rate, and how many cases it rests on</span></label>
@@ -245,7 +245,7 @@ tr.worst td { background: var(--tint); font-weight: 700; }
     <label for="f-flip">What would flip it</label><textarea id="f-flip"></textarea>
     <p class="note">A good call names the number it rests on, and how you would check that number before committing.</p>
 
-    <h3>Reflection questions (practice for Quiz 6, not graded)</h3>
+    <h3>Reflection questions (practice for Quiz 4, not graded)</h3>
     <label for="q1">1. Why did the vendor's overall accuracy hide the problem? Give two reasons (one is in Part D).</label><textarea id="q1"></textarea>
     <label for="q2">2. This audit compared error rates. A system can look fair on one measure (equal error rates) and unfair on another (equal acceptance rates), and you often cannot equalize both. Which kind of mistake (false rejection or false acceptance) matters more for this bank, and for its customers? Are those the same answer?</label><textarea id="q2"></textarea>
     <label for="q3">3. What is the smallest cell in Part E, and why should that make you careful about its error rate?</label><textarea id="q3"></textarea>
@@ -256,7 +256,7 @@ tr.worst td { background: var(--tint); font-weight: 700; }
     </div>
     <p class="note">Your answers stay in this browser while you work. Copy or download them before you close the page if you want to keep them.</p>
   </div>
-  <p><strong>Next:</strong> Notebook 22b, overfitting (in Colab).</p>
+  <p><strong>At home, if you want more:</strong> Notebook 15b, overfitting (in Colab).</p>
 </section>
 </main>
 </div>
@@ -267,7 +267,7 @@ tr.worst td { background: var(--tint); font-weight: 700; }
 </footer>
 
 <script>
-/* COMPUTE START: the same numbers as Notebook 22a (checked against it) */
+/* COMPUTE START: the same numbers as the retired audit notebook (checked against it) */
 // (group, age band, genuine customers, impostors, genuine customers wrongly rejected, impostors wrongly accepted)
 const CELLS = [["A", "under 40", 485, 65, 25, 7], ["A", "40 and over", 265, 35, 15, 4],
                ["B", "under 40", 78, 12, 9, 1], ["B", "40 and over", 52, 8, 17, 1]];
@@ -372,13 +372,13 @@ function vendorShareB() { const r = audit("group"); return r[2].n / r[0].n; }
   });
   function answersText() {
     const lab = id => document.querySelector(`label[for="${id}"]`).textContent.replace(/\s+/g, " ").trim();
-    return "ITAO 495, Session 22 lab 1: audit by group\n\n" + FIELDS.map(f => lab(f) + "\n" + ($(f).value || "(blank)") + "\n").join("\n");
+    return "ITAO 495, Session 15 lab: audit by group\n\n" + FIELDS.map(f => lab(f) + "\n" + ($(f).value || "(blank)") + "\n").join("\n");
   }
   function flash(t) { $("savedMsg").textContent = t; setTimeout(() => { $("savedMsg").textContent = ""; }, 2500); }
   $("copyBtn").addEventListener("click", async () => { try { await navigator.clipboard.writeText(answersText()); flash("Copied."); } catch (e) { flash("Copy is blocked here; use Download instead."); } });
   $("dlBtn").addEventListener("click", () => {
     const u = URL.createObjectURL(new Blob([answersText()], { type: "text/plain" }));
-    const a = document.createElement("a"); a.href = u; a.download = "Session22_lab1_answers.txt"; a.click();
+    const a = document.createElement("a"); a.href = u; a.download = "Session15_lab_answers.txt"; a.click();
     setTimeout(() => URL.revokeObjectURL(u), 1000); flash("Downloaded.");
   });
 })();
