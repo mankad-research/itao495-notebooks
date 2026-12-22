@@ -32,10 +32,10 @@ Sessions that are not listed do not have a notebook in this repository.
 | Session | Notebook | Open |
 |---|---|---|
 | 1 | Setup and First Contact | [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/mankad-research/itao495-notebooks/blob/main/notebooks/S01_Notebook1_Setup_Diagnostics.ipynb) |
+| 1 | The class demo: One Task, Four Rungs (optional, rerun it after class) | [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/mankad-research/itao495-notebooks/blob/main/notebooks/S01_Four_Rung_Demo.ipynb) |
 | 2 | Python for Business Readers (with an R bridge and a practice set) | [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/mankad-research/itao495-notebooks/blob/main/notebooks/S02_Notebook2_Python_for_Business.ipynb) |
 | 5 | Build It, Break It, Audit It | [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/mankad-research/itao495-notebooks/blob/main/notebooks/S05_Notebook5_Build_Break_Audit.ipynb) |
 | 7 | The Ladder Lab: Template vs. Rules, then Route It (run it in class, in pairs) | [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/mankad-research/itao495-notebooks/blob/main/notebooks/S07_Notebook7_Ladder_Lab.ipynb) |
-| 7 | The class demo: One Task, Four Rungs (rerun it after class) | [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/mankad-research/itao495-notebooks/blob/main/notebooks/S07_Notebook7_Four_Rung_Demo.ipynb) |
 | 8 | Inside the Black Box | [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/mankad-research/itao495-notebooks/blob/main/notebooks/S08_Notebook8_Inside_the_Black_Box.ipynb) |
 | 9 | Fine-Tuning and RLHF: Shaping Model Behavior | [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/mankad-research/itao495-notebooks/blob/main/notebooks/S09_Notebook9_FineTuning_RLHF.ipynb) |
 | 10 | The class demo: The Cost of Thinking (rerun it after class) | [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/mankad-research/itao495-notebooks/blob/main/notebooks/S10_Notebook10_Reasoning_Cost_Demo.ipynb) |
@@ -76,7 +76,7 @@ All project data is synthetic. Companies, people, products and messages are inve
 | `data/p2_corpora/` | Three fictional document sets (an HR policy handbook, a university department handbook and a product manual), an example test set, and a README | Project 2 |
 | `data/p3/` | The Probe Bank for the trust audit. Posted when Project 3 opens | Project 3 |
 | `data/s02/` | `sales_orders.csv`, 240 invented orders. Notebook 2 reads it straight from GitHub, so there is nothing to download | Notebook 2, Exercise 4b |
-| `data/s07/` | The class demo's 12 invented emails, the rules file (`triage_rules.md`) and the rung 2 template. The notebook has its own copies, so these are for reading | Notebook 7 |
+| `data/s01/` | The Session 1 demo's 12 invented emails, the rules file (`triage_rules.md`) and the rung 2 template. The notebook has its own copies, so these are for reading | The Four Rungs demo (Session 1) |
 
 To use a file in Colab, open it on GitHub, click the **Download raw file** button, and then upload it when the notebook asks (or drag it into the Files panel on the left side of Colab). To get everything at once, use **Code, then Download ZIP** at the top of this page.
 
