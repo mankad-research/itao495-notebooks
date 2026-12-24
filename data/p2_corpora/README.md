@@ -10,10 +10,10 @@ All three corpora are synthetic. Organizations, products, people, and policies a
 
 ## Suggested workflow
 1. Choose a corpus (or the options below).
-2. Write your 20-question test set: 10 direct, 5 that need two passages, 5 the documents cannot answer.
-3. Use `Example_Test_Set_HR_Handbook.csv` as a model of the format.
+2. Write your 28 test questions. Development (20): 10 direct, 5 that need two passages, 5 the documents cannot answer. Held out (8): 4 direct, 2 two-passage, 2 unanswerable. The appendix of the Project 2 brief has advice on writing questions that really test the assistant.
+3. Use `Example_Test_Set_HR_Handbook.csv` as a model of the format. Its questions do not count toward your own test set.
 
 ## Other options
-- The Apple 10-K from Notebook 17 (Session 17) is a fourth option.
+- The Apple 10-K from Notebook 17 (Session 17) is a fourth option. Upload the PDF to the template notebook and use page numbers as section numbers.
 - You may propose a public document set (for example, a city code, a university catalog, or a product manual) for instructor approval before you begin. It should run roughly 2,000 to 10,000 words and be free to use.
 

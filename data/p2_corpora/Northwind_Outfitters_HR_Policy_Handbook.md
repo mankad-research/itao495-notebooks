@@ -45,7 +45,7 @@ Paid time off (PTO, also called vacation time) and sick leave accrue as shown be
 | Full-time | Under 3 years | 3.08 hours per pay period | 80 hours | 1 hour per 30 hours worked | 48 hours |
 | Full-time | 3 to under 7 years | 4.62 hours per pay period | 120 hours | 1 hour per 30 hours worked | 48 hours |
 | Full-time | 7 years or more | 6.15 hours per pay period | 160 hours | 1 hour per 30 hours worked | 48 hours |
-| Part-time | Any | 1 hour per 40 hours worked | 52 hours | 1 hour per 40 hours worked | 32 hours |
+| Part-time | Any | 1 hour per 40 hours worked | 40 hours | 1 hour per 40 hours worked | 32 hours |
 | Seasonal | Any | None | 0 hours | 1 hour per 40 hours worked | 16 hours |
 
 ### 4.2 Requesting and Using PTO
