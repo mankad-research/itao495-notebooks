@@ -86,7 +86,7 @@ To use a file in Colab, open it on GitHub, click the **Download raw file** butto
 - **First runs can be slow.** Notebooks 8, 9 and 17, and the Project 2 template, install packages and download small open models (`distilgpt2` and `all-MiniLM-L6-v2`) the first time. Allow a few minutes.
 - **Notebook 17 downloads a public filing.** It fetches Apple's 2023 annual report (10-K) when it runs. If the download fails, the notebook tells you how to upload the PDF yourself.
 - **Notebook 12b pins an exact version** of the MCP library (`mcp==1.30.0`) so the code keeps working. Leave the pin as it is.
-- **Notebook 20, Part B uses Azure.** You need an Azure for Students account and two free Azure AI resources (Language and Content Safety). Their keys go in Colab Secrets, like the Groq key. Part A needs nothing but Colab. Delete your Azure resource group when you finish.
+- **Notebook 20 is being updated.** You do not need an Azure account: the new Part B uses saved Azure results. The new version will be posted before Session 20. Part A works now and needs nothing but Colab.
 - **Models and limits change.** If you see `model_decommissioned` or a rate-limit error, the troubleshooting table at the end of Notebook 1 explains the fix.
 
 ## Keys and safety
